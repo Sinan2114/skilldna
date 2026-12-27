@@ -9,8 +9,12 @@ import {base,json,read,state,write} from '../lib/store.mjs';
 function setup(t) {
   const tmp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'dna profile ')));
   t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
-  const [home,a,b]=['user home','project A','project B'].map(name=>{
-    const dir=path.join(tmp,name);
+  // On Windows the system temp directory can be inside a real user profile.
+  // Keep hook discovery inside the fixture even if SkillDNA is already installed.
+  const home=path.join(tmp,'user home');
+  fs.mkdirSync(home);
+  const [a,b]=['project A','project B'].map(name=>{
+    const dir=path.join(home,name);
     fs.mkdirSync(dir);return dir;
   });
   const env={...process.env,USERPROFILE:home,HOME:home};

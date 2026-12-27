@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation and troubleshooting
+    url: https://winzysss.github.io/skilldna/guide.html
+    about: Choose a setup, verify the hook or undo a rule.
+  - name: Find a first contribution
+    url: https://github.com/winzysss/skilldna/issues?q=is%3Aopen+label%3A%22good+first+issue%22
+    about: Claim an open task or contribute an example in your language.

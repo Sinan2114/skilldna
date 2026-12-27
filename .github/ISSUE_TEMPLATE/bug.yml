@@ -1,0 +1,41 @@
+name: Installation or review problem
+description: Report a problem with setup, hooks, review or undo. Türkçe yazabilirsin.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Use fictional examples. Omit private prompts, usernames, tokens and local paths."
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where did this happen?
+      options:
+        - Claude Code
+        - Codex
+        - Both assistants
+        - CLI or local review page
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Setup
+      options:
+        - Global
+        - Project
+        - Standalone skill
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and versions, if known
+      placeholder: Windows 11, Node 22, SkillDNA 0.4.0
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include the command or action, what you expected and what happened.
+    validations:
+      required: true

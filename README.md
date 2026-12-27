@@ -1,14 +1,21 @@
 ![SkillDNA — Turn corrections into reusable skills](docs/banner.png)
 
+[**Setup guide**](https://winzysss.github.io/skilldna/guide.html) · [Latest release](https://github.com/winzysss/skilldna/releases/latest) · [First contributions](https://github.com/winzysss/skilldna/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+
 **[English](README.md) · [Türkçe](docs/TR.md) · [简体中文](docs/ZH.md) · [Español](docs/ES.md) · [Deutsch](docs/DE.md) · [Français](docs/FR.md)**
 
-SkillDNA helps Claude Code and Codex turn a decision or a lesson from a mistake into a reusable `SKILL.md`. You review the scope and the exact instruction before it becomes active.
+**SkillDNA** turns corrections into reusable skills for **Claude Code** and **Codex**. Install once and reuse approved preferences across projects. You can read, edit and undo each rule.
 
 > “Use Three.js whenever we build games.”
 >
 > “The camera went through the wall again.”
 
 Keep the engine choice. Add a camera check. Say “use Canvas just this once” and the default stays put.
+
+| How do you want to start? | What you get |
+| --- | --- |
+| [Automatic drafts](#install-once-for-all-projects) | Capture recurring instructions and review them locally before activation. |
+| [Standalone skill](#use-skilldna-without-hooks) | Ask for a single `SKILL.md` draft inside your existing conversation. |
 
 ![Illustrated walkthrough of a Three.js preference and a camera check being approved together](docs/workflow.gif)
 
@@ -37,11 +44,25 @@ Now start a game in another project. Both assistants can discover the approved s
 
 Use `init claude --global` or `init codex --global` to choose a single assistant. For project-only capture run `npx --yes github:winzysss/skilldna#v0.4.0 init --auto` in a trusted project. Omit `--auto` for basic detection.
 
-For the standalone skill without hooks run `npx skills add winzysss/skilldna --skill skilldna`. Use `/skilldna` in Claude Code or `$skilldna` in Codex and install the resulting draft manually.
+</details>
+
+## Use SkillDNA without hooks
+
+```sh
+npx skills add winzysss/skilldna --skill skilldna
+```
+
+In Claude Code, type `/skilldna`. In Codex, type `$skilldna`. After a fix, try the following request.
+
+> Turn the bug we just fixed into a check I can run next time. Show one case where the check applies and one where I should skip it.
+
+Review the generated file and install it manually. This mode does not monitor prompts.
 
 [Standalone ZIP](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-skill.zip) · [Read the skill](skills/skilldna/SKILL.md) · [Community skills](skills/README.md)
 
-</details>
+## Review and undo
+
+With automatic drafts enabled, open **Drafts** to review a change. Under **Active**, use **Restore previous** or **Retire skill** to undo it. [Troubleshooting and removal](https://winzysss.github.io/skilldna/guide.html#scope).
 
 ![Local review of a camera check added to a game workflow](docs/studio.png)
 
@@ -61,6 +82,8 @@ The basic detector covers five languages. Local feedback templates cover camera 
 **Local by default.** The optional hook receives each submitted prompt. Qualifying text and revisions are stored in plain text in the selected profile or project. The hook makes no model calls of its own. Your assistant still processes its normal conversation. Keep private data out of skills. The installer adds host settings and local files. [Storage, commands and removal](docs/LEARNING.md)
 
 ## Give us one example
+
+If SkillDNA saved you a repeated explanation, **star this repository** to find it again. If something went wrong, [report the steps to reproduce it](https://github.com/winzysss/skilldna/issues/new?template=bug.yml).
 
 What should your assistant remember, and what should it let go? [Send two fictional sentences](https://github.com/winzysss/skilldna/issues/new?template=case.yml), [add a test case](CONTRIBUTING.md) or [pick a first issue](https://github.com/winzysss/skilldna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
