@@ -8,11 +8,13 @@ import {classify, renderSkill, correctionHint} from '../lib/engine.mjs';
 import {init,status,uninstall} from '../lib/install.mjs';
 import {check} from '../lib/verify.mjs';
 import {serve} from '../lib/server.mjs';
+import {autoFeedback,reflection,skipLearning} from '../lib/auto.mjs';
 
 
-const usage=`SkillDNA 0.2.0   ·   Local project skills from your instructions
+const usage=`SkillDNA 0.3.0   ·   Local project skills from your instructions
 
-  skilldna init [claude|codex|both]     Install project hooks (default: both)
+  skilldna init [claude|codex|both] [--auto]    Install project hooks (default: both)
+  --auto                              Draft lessons from ordinary feedback too
   skilldna review                      Open a local review server
   skilldna doctor                      Inspect configured hooks and skill counts
   skilldna learn "From now on, ..."    Capture a candidate manually
@@ -33,7 +35,9 @@ Init writes to .skilldna, host settings and .gitignore in this project.`;
 const local=path.basename(path.dirname(base.slice(0,-1)))==='.skilldna';
 const project=path.resolve(base,'../..');
 async function hook() {
-  if(!local || !config(project).enabled) return;
+  if(!local) return;
+  const cfg=config(project);
+  if(!cfg.enabled) return;
   let raw='';
   process.stdin.setEncoding('utf8');
   for await (const chunk of process.stdin) {
@@ -47,11 +51,19 @@ async function hook() {
     const relative=path.relative(project,path.resolve(event.cwd));
     if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative)) return;
   }
+  if(skipLearning(event.prompt)) return;
+  const auto=cfg.auto===true;
+  const feedback=auto && autoFeedback(event.prompt,packs);
+  if(auto && !feedback) return;
   const signal=classify(event.prompt,packs);
-  if(signal.kind!=='ignore') update(project,{type:'observe',text:event.prompt,session:event.session_id});
+  const outcome=(feedback?.topic || signal.kind!=='ignore')
+    ? update(project,{type:feedback?.topic?'feedback':'observe',text:event.prompt,session:event.session_id})
+    : null;
   // This constant is a hint to the current assistant. The detector cannot
   // infer the user's intended fix from a complaint on its own.
-  if(signal.kind!=='explicit' && correctionHint(event.prompt,packs)) {
+  if(feedback?.reflect && signal.kind!=='explicit' && (!outcome || outcome.kind==='watch')) {
+    console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'UserPromptSubmit',additionalContext:reflection}}));
+  } else if(!auto && signal.kind!=='explicit' && correctionHint(event.prompt,packs)) {
     const additionalContext='SkillDNA: A possible recurring correction or preference was detected. Address the user task first. If the user clearly wants the lesson remembered, use the skilldna skill to propose one scoped draft based on the visible conversation. Otherwise, only suggest a concise check when useful. Do not infer a lasting rule from an isolated problem. Never auto-approve.';
     console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'UserPromptSubmit',additionalContext}}));
   }
@@ -59,10 +71,10 @@ async function hook() {
 
 async function main() {
   const {values,positionals:[cmd,arg,...rest]}=parseArgs({allowPositionals:true,options:{
-    dir:{type:'string'},session:{type:'string'},json:{type:'boolean'},
+    dir:{type:'string'},session:{type:'string'},json:{type:'boolean'},auto:{type:'boolean'},
     help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}
   }});
-  if(values.version) return console.log('0.2.0');
+  if(values.version) return console.log('0.3.0');
   if(!cmd||values.help) return console.log(usage);
   const out=(data,normal)=>console.log(values.json||!normal?pretty(data).trim():normal);
   const root=fs.realpathSync(values.dir ?? (local?project:process.cwd()));
@@ -71,8 +83,10 @@ async function main() {
   if(cmd==='init') {
     if(rest.length) throw Error('Choose one of claude, codex or both.');
     const targets=!arg||arg==='both'?['claude','codex']:[arg];
-    const command=init(root,targets);
-    return out({targets,command},'Installed in '+root+'\n'+command+
+    const auto=values.auto===true;
+    const command=init(root,targets,auto);
+    return out({targets,command,auto},'Installed in '+root+'\n'+command+
+      (auto?'\nAuto drafts enabled. The assistant may save lessons locally for review.':'')+
       '\nRestart your host, review the hook and trust it if you agree. In Codex use /hooks.'+
       '\nReview drafts: node .skilldna/app/bin/skilldna.mjs review');
   }

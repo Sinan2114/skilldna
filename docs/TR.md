@@ -35,12 +35,18 @@ Bu ayrı oyun skill’i, seçtiğin uyumlu asistanlarda kullanıcı düzeyinde k
 Aynı projede ilk komutun yerine aşağıdakini kullan. Node 20+ ve npm gerekir.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
 
 Asistanı yeniden başlat, bağlantıyı incele. Codex’te `/hooks` üzerinden güveniyorsan onayla. “Bundan sonra oyunlarda Three.js kullan” yaz. Ardından `node .skilldna/app/bin/skilldna.mjs review` ile yerel paneli başlat. Taslağı düzenle ve **Approve skill** seç. Sonradan eklenen dersler de onay bekler. **Restore previous** önceki sürüme döner.
 
-Algılayıcı beş dilde kısa kalıpları kontrol eder. Anlamı kullandığın asistan yorumlar. Model yeniden eğitilmez. Her hata otomatik fark edilmez. Kurallar proje bazındadır. Kabul edilen cümleler ve taslaklar diskte açık metin olarak saklanır. Hassas bilgileri kullanma.
+### Her seferinde hatırlatmam gerekiyor mu?
+
+Hayır. `--auto` açıkken doğal konuşabilirsin. Örneğin “Kamera yine duvardan geçti” cümlesi, oyun taslağına köşelerde kamera testi ekler. “Daha sakin kamera hareketlerini seviyorum” dediğinde hareket tercihini de ekler. “Kamera çok sallanıyor” gibi tek bir şikâyet ise başka bir oturumda benzerini duyana kadar bekler. “Sadece bu sefer” geçici sayılır.
+
+Temel algılayıcı beş dilde kısa kalıpları kontrol eder. Otomatik geri bildirim kalıpları Türkçe ve İngilizcede kamera çarpışması, kamera hareketi ve yanıt uzunluğunu kapsar. Diğer işlerde uygun bir mesaj gönderdiğinde asistanın, doğruladığı düzeltmeyi veya belirgin bir tercihi kendiliğinden taslağa çevirmesi istenir. Asistan bunu atlayabilir. Ek bağlam ve araç kullanımı normal asistan kotanı kullanabilir.
+
+Model yeniden eğitilmez. Onayladığın kurallar bu projede kullanılır. Kabul edilen cümleler ve taslaklar diskte açık metin olarak saklanır. Hassas bilgileri kullanma. Temel algılamaya dönmek için aynı kurulumu `--auto` olmadan tekrarla.
 
 `node .skilldna/app/bin/skilldna.mjs uninstall` bağlantıyı kaldırır. Verileri ve onaylanan skill’leri korur.
 

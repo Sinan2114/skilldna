@@ -25,8 +25,10 @@ Votre assistant interprète la conversation et propose un fichier SKILL.md. Vér
 Pour activer la détection dans un projet de confiance, utilisez plutôt cette commande avec Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
+
+Avec `--auto`, l’assistant peut enregistrer un brouillon après avoir vérifié une correction. Les modèles locaux de retour utilisateur couvrent l’anglais et le turc. Relisez chaque brouillon avant de l’activer.
 
 Redémarrez votre assistant. Dans Codex, vérifiez le branchement avec /hooks. Ouvrez le panneau local pour examiner et approuver le brouillon. Essayez cette consigne.
 

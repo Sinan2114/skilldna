@@ -25,8 +25,10 @@ El asistente interpreta la conversación y redacta un SKILL.md. Revisa el alcanc
 Para detectar instrucciones en un proyecto de confianza, usa este comando en lugar del anterior. Requiere Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
+
+Con `--auto`, el asistente puede guardar un borrador después de verificar una corrección. Los patrones locales de comentarios admiten inglés y turco. Revisa cada borrador antes de activarlo.
 
 Reinicia el asistente y revisa el enlace con /hooks en Codex. Abre la revisión local, comprueba el borrador y apruébalo. Prueba esta instrucción.
 

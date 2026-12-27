@@ -25,8 +25,10 @@ Claude Code → `/skilldna` · Codex → `$skilldna`
 如需自动检测，请在可信项目中改用以下命令。需要 Node.js 20+。
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
+
+启用 `--auto` 后，助手可以在验证修复后自动保存草稿。本地反馈模板支持英语和土耳其语。请在启用前审核草稿。
 
 重启助手，在 Codex 中使用 /hooks 检查并确认。打开本地审核界面，核对后再批准。英文、土耳其文、德文、西班牙文和法文支持短语检测。中文可以使用下面的自定义语法。
 

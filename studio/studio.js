@@ -44,6 +44,7 @@ async function reset(){
 function badge(s){
   if(tab==='active')return node('span','Active','badge live');
   if(s.active)return node('span','Revision','badge revision');
+  if(s.draft.feedback)return node('span','Auto','badge live');
   if(s.draft.reason==='Proposed lesson')return node('span','Lesson','badge live');
   if(s.draft.count>=3)return node('span','Repeated','badge live');
   return node('span','Explicit','badge');
@@ -85,7 +86,7 @@ function paint(){
   const meta=node('div',undefined,'meta');
   meta.append(node('code',s.id),'  ·  '+v.language);
   const evidence=node('blockquote');
-  evidence.append(node('small',v.reason==='Proposed lesson'?'Proposed lesson':v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
+  evidence.append(node('small',v.feedback?'Auto draft · '+v.reason:v.reason==='Proposed lesson'?'Proposed lesson':v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
   const cue=classify(v.text,packs).cue;
   const start=cue?v.text.toLowerCase().indexOf(cue):-1;
   if(start>=0)evidence.append(v.text.slice(0,start),node('mark',v.text.slice(start,start+cue.length)),v.text.slice(start+cue.length));
@@ -94,7 +95,7 @@ function paint(){
   if(s.active && isDraft){
     const p=node('div',undefined,'previous');
     p.append(node('b','Existing rule in this topic'),node('div',s.active.rule),
-      node('small',v.reason==='Proposed lesson'?'The procedure below keeps the earlier rule and adds a check.':'Approval replaces this rule. Combine both in the editor if they should coexist.'));
+      node('small',v.feedback||v.reason==='Proposed lesson'?'Review the combined procedure below.':'Approval replaces this rule. Combine both in the editor if they should coexist.'));
     d.append(p);
   }else if(isDraft&&db.items.some(other=>other!==s && normalize(other.active?.when??other.draft?.when??'')===normalize(v.when))){
     d.append(node('p','Another skill uses this trigger. Narrow the scope or combine the procedures before approving.','previous'));

@@ -6,7 +6,7 @@ SkillDNA helps Claude Code and Codex turn a decision or a lesson from a mistake 
 
 > “Use Three.js whenever we build games.”
 >
-> “The camera clipped through a wall again. Remember to test corners.”
+> “The camera went through the wall again.”
 
 Keep the engine choice. Add a camera check. Say “use Canvas just this once” and the default stays put.
 
@@ -29,14 +29,16 @@ In Claude Code, type `/skilldna`. In Codex, type `$skilldna`. Try “Turn the mi
 Choose this setup **instead of** the standalone install for that project. In a trusted project root with Node 20+ and npm, run
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
 
-This includes the skill. Use `init claude` or `init codex` to select one host. Restart the host, review the hook and trust it if you agree. Codex exposes this through `/hooks`.
+This includes the skill. Use `init claude --auto` or `init codex --auto` to select one host. Restart the host, review the hook and trust it if you agree. Codex exposes this through `/hooks`.
 
 1. Tell the agent “Always use Three.js for new games.” An explicit decision qualifies immediately.
-2. Run `node .skilldna/app/bin/skilldna.mjs review`. Open the private local address it prints. Edit the draft, then choose **Approve skill**.
-3. After a fix, ask `/skilldna` or `$skilldna` to add the lesson to your game workflow. Review the proposed revision. Restore the previous version if you change your mind.
+2. Say “The camera went through the wall again.” The hook adds a check for corners to the same draft. No reminder needed.
+3. Run `node .skilldna/app/bin/skilldna.mjs review` when convenient. Open the private local address it prints. Edit the draft and choose **Approve skill**. You can restore an earlier version.
+
+With `--auto`, the hook also asks your assistant to draft a lesson after a verified fix or a clear preference on eligible turns. This uses the current conversation and may add host tokens and tool calls. The assistant can miss a lesson. Re-run the same install without `--auto` for basic detection only.
 
 ![Local review of a camera check added to a game workflow](docs/studio.png)
 
@@ -47,10 +49,11 @@ This includes the skill. Use `init claude` or `init codex` to select one host. R
 | A supported standing instruction | Local rules draft a skill. |
 | The same normalized task in three different sessions | A draft appears on the third occurrence. |
 | “This time only…” | The local detector skips the instruction. |
-| “The camera clips again. Learn from this.” | A supported feedback cue asks your current assistant to consider a lesson. The assistant may need an explicit skill invocation. |
+| “The camera shakes too much.” then “The camera is too shaky.” | With `--auto`, two distinct sessions produce one smooth-camera draft. |
+| “I prefer short answers.” | With `--auto`, a matching preference creates a draft immediately. |
 | A new rule in a recognized topic | Review the proposed change before replacing the old rule. |
 
-The detector matches short phrases in English, Turkish, Spanish, French and German. The assistant interprets context when invoked. SkillDNA does not train a model, evaluate your game or fetch earlier chats. A correction can be ambiguous. Check suggestions before approval.
+The basic detector covers five languages. Local feedback templates cover camera clipping, camera motion and reply length in English and Turkish. Your assistant handles broader context. SkillDNA does not train a model, evaluate your game or fetch earlier chats. Check suggestions before approval.
 
 **Local by default.** The optional hook receives each submitted prompt. Qualifying text and revisions are stored in plain text in your project. The hook makes no model calls of its own. Your assistant still processes its normal conversation. Keep private data out of skills. Installation adds project settings, ignore rules and local files. [Storage, commands and removal](docs/LEARNING.md)
 

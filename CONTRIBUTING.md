@@ -25,6 +25,7 @@ Use invented examples. Never include personal conversations, private code, real 
 ## Add a language, a lesson or a skill
 
 - Copy [packs/es.json](packs/es.json) for a language you know. Include durable cues, one-off exceptions, action verbs and an example pair. Explain ambiguous phrases.
+- Add a paraphrase to [automatic feedback](lib/auto.mjs). Use `feedback` for a correction that should repeat and `taste` for a clear lasting preference. Include a nearby negative example in [the tests](test/auto.test.mjs).
 - Add a short fictional failure and the observable check that prevents it to an appropriate workflow. Avoid universal rules from one person's taste.
 - For the [community library](skills/README.md), create `skills/your-name/SKILL.md`. Keep the folder and frontmatter name identical. Include a narrow description, an example trigger and an exception. Start with Markdown only. Each entry must solve a distinct task. Explain how you tested it.
 

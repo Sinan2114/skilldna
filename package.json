@@ -1,6 +1,6 @@
 {
   "name": "@winzysss/skilldna",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn recurring Claude Code and Codex instructions into reviewable, versioned project skills.",
   "type": "module",
   "license": "MIT",

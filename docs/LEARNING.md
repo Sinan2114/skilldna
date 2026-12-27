@@ -22,7 +22,12 @@ Re-run the same init command to reconnect the same hosts. To choose different ho
 
 ## Learning from a correction
 
-A small set of English and Turkish feedback cues can send a fixed hint to the host through `UserPromptSubmit`. The hint contains no prompt text. It asks the assistant to consider a scoped correction. A hint does not run an extra model, assert the cause of a bug, or activate a skill. The host may ignore it. Some inputs may separately qualify under repeat detection.
+Basic `init` can send a short reminder for some feedback cues. Opt in with `init --auto` for two additional behaviors.
+
+1. [Local feedback templates](../lib/auto.mjs) recognize full English and Turkish examples for camera clipping, camera motion and reply length. A clear preference or recurrence marker such as “again” qualifies immediately. Otherwise two different session IDs must match the same template. Only fingerprints are needed while waiting. A matching draft contains a predefined check. It can extend one existing workflow in the topic. Ambiguous matches are skipped. A report is evidence for a proposed check, not proof of a fix.
+2. For ordinary eligible prompts outside these templates, `UserPromptSubmit` adds a fixed instruction to the current assistant. It asks the assistant to finish the task and use the installed skill to save a scoped draft when there is a verified fix, a clear lasting preference or converging corrections. The assistant may skip this. The hook itself cannot observe test results. This can increase host context and tool usage. There is no separate model call or transcript scan by SkillDNA.
+
+Auto mode skips questions with a question mark, recognized one-off wording, some hypothetical openings and filtered content. Common requests such as “don't save” and “bunu kaydetme” suppress the hook for that message. These filters are incomplete. Drafts can contain plain text. Review before activation. Re-run `init` with the same target selection and omit `--auto` to keep basic detection, or use `uninstall` to disconnect. Both preserve existing data.
 
 For explicit context-based review, invoke the skill with `/skilldna` in Claude Code or `$skilldna` in Codex. The assistant considers the conversation it can see. If a lesson belongs with an existing skill, it can use `lesson ID "Check camera movement near walls"` to append a check. This keeps the existing steps in a draft until review. A reversal is a different change. Inspect active rules before replacing them.
 

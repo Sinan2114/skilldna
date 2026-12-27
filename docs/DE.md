@@ -25,8 +25,10 @@ Der Assistent erstellt aus dem aktuellen Gespräch einen SKILL.md-Entwurf. Prüf
 Verwende dafür im vertrauenswürdigen Projekt stattdessen diesen Befehl mit Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.2.0 init
+npx --yes github:winzysss/skilldna#v0.3.0 init --auto
 ```
+
+Mit `--auto` kann der Assistent nach einer geprüften Korrektur selbst einen Entwurf speichern. Die lokalen Feedbackmuster unterstützen Englisch und Türkisch. Prüfe jeden Entwurf vor der Aktivierung.
 
 Starte den Assistenten neu und prüfe den Hook in Codex mit /hooks. Öffne die lokale Ansicht und bestätige den Entwurf nach der Prüfung. Beispiel für eine Regel.
 
