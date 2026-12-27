@@ -1,37 +1,49 @@
-# SkillDNA · Türkçe
+![SkillDNA](banner.png)
 
-Bir projede sürekli tekrarladığın talimatları Claude Code ve Codex için yeniden kullanılabilir birer `SKILL.md` taslağına dönüştürür. Panel İngilizce, Türkçe komutlar destekleniyor.
+[English](../README.md) · **Türkçe** · [中文](ZH.md) · [Español](ES.md) · [Deutsch](DE.md) · [Français](FR.md)
 
-**Kurulumsuz dene.** [Demoyu indir](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-demo.html) ve tarayıcıda aç. “Try an instruction” düğmesine basıp “Türkçe” seç. Örnekleri değiştirebilirsin. Sayfayı yenileyince deneme verileri sıfırlanır.
+# Bir kez anlat, sonraki işte de kullan
 
-## Kurulum
+SkillDNA, Claude Code veya Codex ile konuşurken verdiğin kararları ve düzelttiğin hataları tekrar kullanılabilir bir `SKILL.md` taslağına dönüştürür. Örneğin oyunlarda Three.js kullanmasını, takip kamerasını duvar kenarlarında sınamasını isteyebilirsin. “Sadece bu sefer Canvas kullan” dediğinde kalıcı tercihin korunur.
 
-Node.js 20 veya üstü ve npm gerekiyor. Güvendiğin projenin kök klasöründe çalıştır.
+![Bir oyun tercihine kamera kontrolü eklenmesi](workflow.gif)
 
-```sh
-npx --yes github:winzysss/skilldna#v0.1.0 init
-```
+## En basit kurulum
 
-Yalnızca Claude Code için `init claude`, yalnızca Codex için `init codex` kullan. Asistanı yeniden başlat. Codex'te `/hooks` ile yapılandırmayı inceleyip güveniyorsan onayla.
-
-Şunu yazmayı dene.
-
-> Bundan sonra her proje fikri önerdiğinde önce rakipleri araştır.
-
-İnceleme panelini şu komutla başlat ve terminalin verdiği yerel adresi aç.
+Node.js ve npm yüklüyse proje klasöründe çalıştır.
 
 ```sh
-node .skilldna/app/bin/skilldna.mjs review
+npx skills add winzysss/skilldna --skill skilldna
 ```
 
-“Use when” alanında hangi durumda çalışacağını, “Procedure” alanında yapacağı işi düzenle. “Approve skill” ile etkinleştir. “Dismiss” taslağı reddeder. “Restore previous” önceki sürüme döner. “Retire skill” ilk sürümü devreden çıkarır. Ayrı bir talimat aynı konuyla eşleştiyse eski kuralı korumak için ikisini birleştir veya taslağı reddet.
+Claude Code’da `/skilldna`, Codex’te `$skilldna` yaz ve şunu ekle.
 
-Otomatik algılama kısa komutlarda kalıp arar. Aynı görevi üç farklı oturumda benzer yazımla tekrarlarsan taslak oluşur. Anlamı aynı olsa da farklı kelimelerle yazılmış cümleler ayrı sayılabilir. Özel bir iş akışı için `DNA: teslim raporu hazırlarken :: Tamamlanan işleri listele; Riskleri belirt; Sorumluları ekle` yaz. Karmaşık bir konuşmayı iş akışına çevirmek için Claude Code'da `/skilldna`, Codex'te `$skilldna` kullan.
+> Oyundaki kamera sorununu az önce çözdük. Bir dahaki sefere tekrarlamamak için hangi kontrolü eklemeliyiz? Kuralı ve istisnasını göster.
 
-**Gizlilik.** Her gönderilen metin yerel filtreden geçer. Taslak olan cümleler ve onaylanmış sürümler diskte açık metin kalır. Gizli bilgi yazma. Daha önce Git'e eklenmiş dosyalar otomatik olarak gizlenmez. Kurulumdan sonra değişiklikleri kontrol et.
+Asistan görünür konuşmayı yorumlar. Kalıcı olması için çıkan taslağı ayrıca kurarsın. [ZIP indir](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-skill.zip).
 
-**Kaldırma.** `node .skilldna/app/bin/skilldna.mjs uninstall` otomatik öğrenmeyi ve değiştirilmemiş yardımcı skill'i kaldırır. Etkin skill'ler, yerel veriler ve ignore satırları korunur. Bunları ayrıca inceleyebilirsin.
+## Sadece oyunlarda Three.js kullanmasını istiyorsan
+
+```sh
+npx skills add winzysss/skilldna --skill threejs-games -g
+```
+
+Bu ayrı oyun skill’i, seçtiğin uyumlu asistanlarda kullanıcı düzeyinde kurulur. Yeni tarayıcı oyunlarında Three.js önerir. Mevcut oyunu kendiliğinden başka motora taşımaz. Otomatik öğrenme isteğe bağlıdır.
+
+## Otomatik taslak isteyenler için
+
+Aynı projede ilk komutun yerine aşağıdakini kullan. Node 20+ ve npm gerekir.
+
+```sh
+npx --yes github:winzysss/skilldna#v0.2.0 init
+```
+
+Asistanı yeniden başlat, bağlantıyı incele. Codex’te `/hooks` üzerinden güveniyorsan onayla. “Bundan sonra oyunlarda Three.js kullan” yaz. Ardından `node .skilldna/app/bin/skilldna.mjs review` ile yerel paneli başlat. Taslağı düzenle ve **Approve skill** seç. Sonradan eklenen dersler de onay bekler. **Restore previous** önceki sürüme döner.
+
+Algılayıcı beş dilde kısa kalıpları kontrol eder. Anlamı kullandığın asistan yorumlar. Model yeniden eğitilmez. Her hata otomatik fark edilmez. Kurallar proje bazındadır. Kabul edilen cümleler ve taslaklar diskte açık metin olarak saklanır. Hassas bilgileri kullanma.
+
+`node .skilldna/app/bin/skilldna.mjs uninstall` bağlantıyı kaldırır. Verileri ve onaylanan skill’leri korur.
 
 ## Kod bilmeden katkı ver
 
-Demodaki “Contribute a case” bölümüne kalıcı bir talimat, tek seferlik karşılığı ve aralarındaki farkı yaz. “Copy JSON” ile kopyala. [GitHub'da dosya aç](https://github.com/winzysss/skilldna/new/main/cases), örneğin `tr-rapor-ozeti.json` adını ver. GitHub yönlendirdiğinde kendi kopyanda değişikliği kaydet ve Pull Request aç. Test geçmiyorsa [hata örneği gönder](https://github.com/winzysss/skilldna/issues/new?template=case.yml). Gerçek sohbet veya kişisel bilgi paylaşma.
+[İki hayalî örnek gönder](https://github.com/winzysss/skilldna/issues/new?template=case.yml) veya [örnek dosyayı incele](../cases/game-scope-tr.json). Bir cümlenin neden kalıcı, diğerinin neden geçici olduğunu belirt. [Katkı rehberi](../CONTRIBUTING.md).

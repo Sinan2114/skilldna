@@ -1,0 +1,5 @@
+{
+  "learn": "Bundan sonra oyunlarda Three.js kullan.",
+  "skip": "Bu oyuna özel Three.js kullan.",
+  "why": "Bu oyuna özel limits the engine choice to the current game."
+}

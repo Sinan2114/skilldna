@@ -47,7 +47,7 @@ test('invalid configuration leaves both host settings untouched',t=>{
   assert.equal(read(at(r,'.claude/settings.local.json')),null);
   assert.equal(read(at(r,'.codex/hooks.json')),'{bad');
 });
-test('real subprocess hook does not emit assistant instructions or store skipped text',t=>{
+test('ordinary decisions and skipped prompts do not emit assistant instructions',t=>{
   const r=workspace(t);init(r,both);
   for(const msg of ['Just this once, write a report.','Always use email a@example.com']){
     const p=hook(r,msg);
@@ -89,8 +89,9 @@ test('manual edits and stale requests do not destroy data',t=>{
   assert.equal(read(a),original);assert.equal(read(b),'manual edits');
   assert.throws(()=>guard(r,path.dirname(r)));
 });
-test('portable playground embeds data without an external runtime',()=>{
+test('local review panel embeds its assets and has no demo mode',()=>{
   const content=page();
+  assert(!content.includes('Reset demo'));
   assert.ok(content.includes('const bootstrap='));
   assert(!content.includes('/*SCRIPT*/'));
   assert.doesNotThrow(()=>new Function(content.split('<script>')[1].split('</script>')[0]));

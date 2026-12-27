@@ -1,6 +1,6 @@
 {
   "name": "@winzysss/skilldna",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn recurring Claude Code and Codex instructions into reviewable, versioned project skills.",
   "type": "module",
   "license": "MIT",
@@ -17,9 +17,7 @@
   ],
   "scripts": {
     "test": "node --test",
-    "demo": "node bin/skilldna.mjs demo",
-    "check": "node bin/skilldna.mjs check",
-    "build": "node scripts/build.mjs"
+    "check": "node bin/skilldna.mjs check"
   },
   "engines": {
     "node": ">=20"

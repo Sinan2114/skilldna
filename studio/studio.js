@@ -1,6 +1,5 @@
 const $=id=>document.getElementById(id);
-const {packs,mode}=bootstrap;
-const demo=mode==='demo';
+const {packs}=bootstrap;
 let db=empty(), tab='draft', selected='', dirty=false, timer;
 const node=(tag,text,css)=>{
   const n=document.createElement(tag);
@@ -28,17 +27,6 @@ function blobDownload(filename,text){
 }
 function leave(){return !dirty||confirm('Discard edits to this draft?')}
 async function request(action){
-  if(demo){
-    if(action.type==='state')return;
-    if(action.type==='observe'){
-      const s=classify(action.text,packs);
-      if(s.kind==='ignore')return s;
-      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.key));
-      const hash=[...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');
-      return ingest(db,s,hash,action.session);
-    }
-    return decide(db,action);
-  }
   const response=await fetch('api',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({...action,version:db.version})});
   const data=await response.json();
@@ -48,18 +36,7 @@ async function request(action){
 }
 async function reset(){
   if(!leave())return;
-  if(demo){
-    db=empty();
-    const sample=(text,session='1')=>request({type:'observe',text,session});
-    const old=await sample('Always check test coverage before a code review.');
-    decide(db,{type:'approve',id:old.id});
-    const a=await sample('From now on, include setup steps in the README.');
-    decide(db,{type:'approve',id:a.id});
-    await sample('Always review the diff and run tests before a code review.');
-    for (const session of ['a','b','c']) await sample('Prepare the weekly report with highlights, risks and next steps.',session);
-    await sample('Bundan sonra her commit öncesi testleri çalıştır.');
-    await sample('From now on, compare three existing tools before recommending a project idea.');
-  }else await request({type:'state'});
+  await request({type:'state'});
   selected='';
   tab=db.items.some(s=>s.draft)||!db.items.length?'draft':'active';
   paint();
@@ -67,6 +44,7 @@ async function reset(){
 function badge(s){
   if(tab==='active')return node('span','Active','badge live');
   if(s.active)return node('span','Revision','badge revision');
+  if(s.draft.reason==='Proposed lesson')return node('span','Lesson','badge live');
   if(s.draft.count>=3)return node('span','Repeated','badge live');
   return node('span','Explicit','badge');
 }
@@ -92,9 +70,9 @@ function paint(){
     b.append(head,node('small',row[tab].language+'  ·  '+(row[tab].count>1?'3 sessions':row[tab].reason.split(' · ')[0])));
     $('queue').append(b);
   }
-  const watched=demo?Object.keys(db.signals).length:db.watching;
+  const watched=db.watching;
   $('hint').textContent='Repeat detection · '+watched+' waiting for more evidence. A task needs three different sessions. Explicit instructions qualify immediately.';
-  $('footer').textContent=demo?'Offline playground · Examples reset on reload':'Project only · '+db.targets.join(' + ')+' · Refresh to see new inputs';
+  $('footer').textContent='Project only · '+db.targets.join(' + ')+' · Refresh to see new inputs';
   if(!s){
     d.append(node('h2',tab==='draft'?'No drafts waiting':'No active skills'),
       node('p',tab==='draft'?'Try a standing instruction or repeat a task in three sessions.':'Approve a draft to see it here.'),
@@ -107,7 +85,7 @@ function paint(){
   const meta=node('div',undefined,'meta');
   meta.append(node('code',s.id),'  ·  '+v.language);
   const evidence=node('blockquote');
-  evidence.append(node('small',v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
+  evidence.append(node('small',v.reason==='Proposed lesson'?'Proposed lesson':v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
   const cue=classify(v.text,packs).cue;
   const start=cue?v.text.toLowerCase().indexOf(cue):-1;
   if(start>=0)evidence.append(v.text.slice(0,start),node('mark',v.text.slice(start,start+cue.length)),v.text.slice(start+cue.length));
@@ -116,7 +94,7 @@ function paint(){
   if(s.active && isDraft){
     const p=node('div',undefined,'previous');
     p.append(node('b','Existing rule in this topic'),node('div',s.active.rule),
-      node('small','Approval replaces this rule. Combine both in the editor if they should coexist.'));
+      node('small',v.reason==='Proposed lesson'?'The procedure below keeps the earlier rule and adds a check.':'Approval replaces this rule. Combine both in the editor if they should coexist.'));
     d.append(p);
   }else if(isDraft&&db.items.some(other=>other!==s && normalize(other.active?.when??other.draft?.when??'')===normalize(v.when))){
     d.append(node('p','Another skill uses this trigger. Narrow the scope or combine the procedures before approving.','previous'));
@@ -151,7 +129,7 @@ function paint(){
       await request({id:s.id,type,when:when.value,rule:rule.value});
       if(type==='approve')tab='active';
       paint();
-      notify((demo?'Demo · ':'')+({approve:'Skill activated',undo:'Last approval undone',dismiss:'Draft dismissed'}[type]));
+      notify(({approve:'Skill activated',undo:'Last approval undone',dismiss:'Draft dismissed'}[type]));
     }catch(err){notify(err.message)}
   };
   const approve=button('Approve skill','accent',()=>change('approve'));
@@ -169,16 +147,16 @@ function paint(){
   }
   preview();d.append(actions);
 }
-$('mode').textContent=demo?'Offline demo':'Local project';
-$('subtitle').textContent=demo?'Try the full workflow with sample instructions. Changes stay in this tab.':'Review proposed instructions before they reach your agents.';
-$('reload').textContent=demo?'Reset demo':'Refresh';
+$('mode').textContent='Local project';
+$('subtitle').textContent='Review proposed instructions before they reach your agents.';
+$('reload').textContent='Refresh';
 $('reload').onclick=()=>reset().catch(err=>notify(err.message));
 for(const id of ['pending','active'])$(id).onclick=()=>{
   if(!leave())return;
   selected='';tab=id==='active'?'active':'draft';paint();
 };
 const sample=$('sample');
-sample.value='Always include a source list in research reports.';
+sample.value='Always use Three.js for new games.';
 function trace(){
   const signal=classify(sample.value,packs);
   $('trace').textContent=signal.kind==='ignore'?signal.reason:
@@ -186,11 +164,11 @@ function trace(){
   $('capture').disabled=signal.kind==='ignore';
   $('capture').textContent=signal.kind==='repeat'?'Count as one session':'Add to review';
 }
-$('storage').textContent=demo?'Test inputs stay in this tab.':'Each submission is a manual session. Qualifying instructions are stored in this project.';
+$('storage').textContent='Each submission is a manual session. Qualifying instructions are stored in this project.';
 $('try').onclick=()=>{trace();$('lab').showModal()};
 $('custom').onclick=()=>{sample.value='DNA: preparing a client handoff :: List open decisions; Link the final files; Identify the next owner';trace()};
 sample.oninput=trace;
-for(const [id,value] of Object.entries({tr:'Bundan sonra her raporda kaynakları listele.',once:'Just this once, write the README in French.',repeat:'Summarize the weekly report in five bullets.'})){
+for(const [id,value] of Object.entries({tr:'Bundan sonra oyunlarda Three.js kullan.',once:'Just this once, write the README in French.',repeat:'Summarize the weekly report in five bullets.'})){
   $(id).onclick=()=>{sample.value=value;trace()};
 }
 $('capture').onclick=async()=>{

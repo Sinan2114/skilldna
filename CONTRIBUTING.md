@@ -1,11 +1,16 @@
-# Your first contribution
+# One good example is a contribution
 
-A useful first pull request is a small test that would catch a real mistake. You do not need to install Node or write code.
+Use invented examples. Never include personal conversations, private code, real customers or account details.
 
-1. Open the [offline demo](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-demo.html). Choose **Contribute a case**.
-2. Invent a permanent instruction and a nearly identical temporary instruction. Explain what changed. Never paste private chats, customer details, tokens or real project data.
-3. If both outcomes match, choose **Copy JSON**. [Create a new case](https://github.com/winzysss/skilldna/new/main/cases) with a descriptive filename such as `tr-design-exception.json`. Paste the JSON. GitHub may ask you to fork the repository.
-4. Commit to your branch and open a pull request. Describe the mistake your example prevents. CI checks every pair. You do not need to rebuild the demo for a case.
+## No setup
+
+[Send a pair of instructions](https://github.com/winzysss/skilldna/issues/new?template=case.yml). Tell us which should persist and which should expire. An issue is useful when the detector gets it wrong.
+
+## Your first pull request from GitHub
+
+1. Pick a [starter issue](https://github.com/winzysss/skilldna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or a missing example. Check for duplicates.
+2. [Create a case file](https://github.com/winzysss/skilldna/new/main/cases). GitHub may ask you to fork. Give it a descriptive name such as `tr-weekly-risks.json`.
+3. Copy this structure, replacing the example with a new situation. Choose a pair where a small change alters the intent.
 
 ```json
 {
@@ -15,21 +20,14 @@ A useful first pull request is a small test that would catch a real mistake. You
 }
 ```
 
-If the detector disagrees with your examples, [report a mismatch](https://github.com/winzysss/skilldna/issues/new?template=case.yml). Include expected behavior and language. An issue is useful even if you cannot fix it. English and Turkish reports are welcome.
+4. Commit to your fork, open a pull request and explain the distinction. GitHub Actions checks the examples. If you prefer the local panel, use **Contribute a case** to try your pair and copy the JSON.
 
-## Add a language
+## Add a language, a lesson or a skill
 
-Copy [packs/es.json](packs/es.json) to `packs/<language>.json`. Keep the trigger phrases short, add common action verbs, and include a realistic positive and negative example. Use a distinct language name. A native speaker should be able to explain each cue. Check other languages for collisions.
+- Copy [packs/es.json](packs/es.json) for a language you know. Include durable cues, one-off exceptions, action verbs and an example pair. Explain ambiguous phrases.
+- Add a short fictional failure and the observable check that prevents it to an appropriate workflow. Avoid universal rules from one person's taste.
+- For the [community library](skills/README.md), create `skills/your-name/SKILL.md`. Keep the folder and frontmatter name identical. Include a narrow description, an example trigger and an exception. Start with Markdown only. Each entry must solve a distinct task. Explain how you tested it.
 
-## Development
+Run `node --test` and `node bin/skilldna.mjs check` with Node 20+. No install is needed. Maintain project scope and review before activation. Never commit `.skilldna/`, local host settings or copied transcripts.
 
-Use Node 20+ and run `node --test`, `node bin/skilldna.mjs check` and `node scripts/build.mjs`. Rebuild the demo after changes to the engine, UI or language packs. Test on narrow and wide screens. Use synthetic inputs. Never commit `.skilldna/` or real hook settings. Prefer small, focused changes. Duplicate examples, automatic translations without review and empty formatting changes are unlikely to be merged.
-
-## Starter ideas
-
-- Cover Turkish exceptions like “şimdilik” in a workflow that otherwise looks permanent.
-- Add a time-limited instruction in German, French or Spanish.
-- Add a native-reviewed language pack with both examples.
-- Reproduce a host compatibility issue with a minimal fictional prompt.
-
-[İlk katkını Türkçe okuyarak yap](docs/TR.md#kod-bilmeden-katkı-ver).
+[Türkçe katkı rehberi](docs/TR.md#kod-bilmeden-katkı-ver)

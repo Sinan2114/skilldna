@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.png binary
 *.zip binary
-docs/index.html linguist-generated=true
+*.gif binary

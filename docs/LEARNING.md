@@ -19,3 +19,25 @@ The runtime is copied once at installation. Node must be on the host PATH. The t
 Run `node .skilldna/app/bin/skilldna.mjs uninstall` first. This removes the installed event handlers and unmodified helper skills. It leaves unrelated settings, your active generated files, local storage and ignore entries in place. Stop the server and restart your host. After reviewing any data you need, remove only the SkillDNA-owned folders you no longer want. Keep settings files that contain other entries. If the process stopped during a write, verify no SkillDNA process is running before manually removing a stale `.skilldna/write.lock`.
 
 Re-run the same init command to reconnect the same hosts. To choose different hosts, disconnect and move the old local storage aside first. Generated files are never silently imported as new history.
+
+## Learning from a correction
+
+A small set of English and Turkish feedback cues can send a fixed hint to the host through `UserPromptSubmit`. The hint contains no prompt text. It asks the assistant to consider a scoped correction. A hint does not run an extra model, assert the cause of a bug, or activate a skill. The host may ignore it. Some inputs may separately qualify under repeat detection.
+
+For explicit context-based review, invoke the skill with `/skilldna` in Claude Code or `$skilldna` in Codex. The assistant considers the conversation it can see. If a lesson belongs with an existing skill, it can use `lesson ID "Check camera movement near walls"` to append a check. This keeps the existing steps in a draft until review. A reversal is a different change. Inspect active rules before replacing them.
+
+Run `node .skilldna/app/bin/skilldna.mjs` with one of the following commands after init.
+
+| Command | Effect |
+| --- | --- |
+| `doctor` | Inspect registered hooks and counts |
+| `probe "Always check tests before a release."` | Explain the detector without saving |
+| `learn "DNA: planning a sprint :: Review backlog; Estimate capacity"` | Queue a custom draft |
+| `lesson ID "Test the camera in a narrow passage."` | Propose an additional check |
+| `review` | Open the local review server |
+| `list` or `show ID` | Inspect drafts and active skills |
+| `approve ID` or `dismiss ID` | Apply a draft or mute it |
+| `undo ID` | Restore the previous rule or retire the first version |
+| `uninstall` | Disconnect hooks, retaining active skills and data |
+
+Install with `init claude`, `init codex` or `init` for both. This writes `.claude/settings.local.json` and/or `.codex/hooks.json`, helper files, `.skilldna/` and ignore entries. Previously tracked files stay tracked. Existing settings must be valid JSON. Skills are installed under `.claude/skills/` and/or `.agents/skills/`. Run init again from the release if you move the project. Use the same target set when upgrading. Stop the panel with Ctrl+C.

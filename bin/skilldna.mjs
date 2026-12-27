@@ -4,20 +4,20 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import {base,config,home,state,update,pretty,packs} from '../lib/store.mjs';
-import {classify, renderSkill} from '../lib/engine.mjs';
+import {classify, renderSkill, correctionHint} from '../lib/engine.mjs';
 import {init,status,uninstall} from '../lib/install.mjs';
 import {check} from '../lib/verify.mjs';
-import {serve,page} from '../lib/server.mjs';
-import {pathToFileURL} from 'node:url';
+import {serve} from '../lib/server.mjs';
 
-const usage=`SkillDNA 0.1.0   ·   Local project skills from your instructions
 
-  skilldna demo                        Write an interactive offline playground
+const usage=`SkillDNA 0.2.0   ·   Local project skills from your instructions
+
   skilldna init [claude|codex|both]     Install project hooks (default: both)
   skilldna review                      Open a local review server
   skilldna doctor                      Inspect configured hooks and skill counts
   skilldna learn "From now on, ..."    Capture a candidate manually
   skilldna probe "Just this once..."   Explain a decision without saving
+  skilldna lesson ID "Check ..."       Append a lesson to a draft for review
   skilldna list                        List drafts and active skills
   skilldna show ID                     Print a proposed or active SKILL.md
   skilldna approve ID                  Activate a draft for installed hosts
@@ -47,8 +47,14 @@ async function hook() {
     const relative=path.relative(project,path.resolve(event.cwd));
     if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative)) return;
   }
-  if(classify(event.prompt,packs).kind==='ignore') return;
-  update(project,{type:'observe',text:event.prompt,session:event.session_id});
+  const signal=classify(event.prompt,packs);
+  if(signal.kind!=='ignore') update(project,{type:'observe',text:event.prompt,session:event.session_id});
+  // This constant is a hint to the current assistant. The detector cannot
+  // infer the user's intended fix from a complaint on its own.
+  if(signal.kind!=='explicit' && correctionHint(event.prompt,packs)) {
+    const additionalContext='SkillDNA: A possible recurring correction or preference was detected. Address the user task first. If the user clearly wants the lesson remembered, use the skilldna skill to propose one scoped draft based on the visible conversation. Otherwise, only suggest a concise check when useful. Do not infer a lasting rule from an isolated problem. Never auto-approve.';
+    console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'UserPromptSubmit',additionalContext}}));
+  }
 }
 
 async function main() {
@@ -56,19 +62,12 @@ async function main() {
     dir:{type:'string'},session:{type:'string'},json:{type:'boolean'},
     help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}
   }});
-  if(values.version) return console.log('0.1.0');
+  if(values.version) return console.log('0.2.0');
   if(!cmd||values.help) return console.log(usage);
   const out=(data,normal)=>console.log(values.json||!normal?pretty(data).trim():normal);
   const root=fs.realpathSync(values.dir ?? (local?project:process.cwd()));
   if(cmd==='check') return out(check());
   if(cmd==='probe') return out(classify([arg,...rest].join(' '),packs));
-  if(cmd==='demo') {
-    const file=path.join(root,'skilldna-demo.html');
-    const content=page();
-    if(fs.existsSync(file) && fs.readFileSync(file,'utf8')!==content) throw Error('skilldna-demo.html already exists. Use another --dir.');
-    fs.writeFileSync(file,content);
-    return out({file},'Open this local file in a browser:\n'+pathToFileURL(file).href);
-  }
   if(cmd==='init') {
     if(rest.length) throw Error('Choose one of claude, codex or both.');
     const targets=!arg||arg==='both'?['claude','codex']:[arg];
@@ -96,6 +95,10 @@ async function main() {
     const item=state(root).items.find(x=>x.id===arg);
     if(!item) throw Error('Unknown id. Run list.');
     return out(item,renderSkill(item.id,item.draft??item.active));
+  }
+  if(cmd==='lesson') {
+    if(!arg || !rest.length) throw Error('Usage: lesson ID "A scoped instruction or check"');
+    return out(update(root,{type:'lesson',id:arg,text:rest.join(' ')}));
   }
   if(cmd==='learn') {
     if(!arg) throw Error('Supply a quoted instruction.');

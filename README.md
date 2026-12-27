@@ -1,76 +1,61 @@
-# SkillDNA
+![SkillDNA — Turn corrections into reusable skills](docs/banner.png)
 
-**Tell your agent once. Review what it learned.** SkillDNA turns a standing instruction or a task repeated across sessions into a project-local `SKILL.md` for Claude Code and Codex.
+**[English](README.md) · [Türkçe](docs/TR.md) · [简体中文](docs/ZH.md) · [Español](docs/ES.md) · [Deutsch](docs/DE.md) · [Français](docs/FR.md)**
 
-[Download the interactive demo](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-demo.html) · [Türkçe](docs/TR.md) · [Add a case without writing code](CONTRIBUTING.md) · [How decisions work](docs/LEARNING.md)
+SkillDNA helps Claude Code and Codex turn a decision or a lesson from a mistake into a reusable `SKILL.md`. You review the scope and the exact instruction before it becomes active.
 
-> “From now on, compare three existing tools before recommending a project idea.”
+> “Use Three.js whenever we build games.”
+>
+> “The camera clipped through a wall again. Remember to test corners.”
 
-That creates a draft immediately. Change the opening to “Just this once” and SkillDNA skips it. Review the source, narrow the trigger, edit the steps, and approve. A later change in the same topic is proposed as a revision. You can restore the previous version.
+Keep the engine choice. Add a camera check. Say “use Canvas just this once” and the default stays put.
 
-![SkillDNA Studio with four sample drafts and an editable project research procedure](docs/studio.png)
+![Illustrated walkthrough of a Three.js preference and a camera check being approved together](docs/workflow.gif)
 
-## Start in a project
+## Start with one command
 
-Requires Node.js 20+ and npm. In a trusted project folder run one command.
+For the **standalone skill**, run this in your project with Node.js and npm available.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.1.0 init
+npx skills add winzysss/skilldna --skill skilldna
 ```
 
-Use `init claude` or `init codex` instead for a single host. Restart the host and review the hook. In Codex, open `/hooks` and trust it if you agree. Local host policies can prevent hooks from running.
+In Claude Code, type `/skilldna`. In Codex, type `$skilldna`. Try “Turn the mistake we just fixed into one check for future work. Show me the trigger and an exception.” Your assistant uses this conversation to draft the file. Standalone mode needs no background hook. You handle installation of the resulting draft.
 
-1. Give your agent a standing instruction, for example “Always include reproduction steps in a code review.”
-2. Run `node .skilldna/app/bin/skilldna.mjs review` and open the local URL it prints.
-3. Review the trigger and procedure. **Approve skill** writes to the selected hosts. Reload the agent if necessary. Type `/dna-…` in Claude Code or `$dna-…` in Codex to explicitly invoke the saved skill by its generated name.
+[Download the standalone ZIP](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-skill.zip) · [Read the skill](skills/skilldna/SKILL.md) · [Browse community skills](skills/README.md)
 
-If GitHub shorthand is unavailable, download the [release](https://github.com/winzysss/skilldna/releases/latest), extract the source and run `node /path/to/skilldna/bin/skilldna.mjs init` from your project. No npm install step is needed for a checkout.
+## Want automatic drafts?
 
-## What gets learned?
+Choose this setup **instead of** the standalone install for that project. In a trusted project root with Node 20+ and npm, run
 
-| Input | Result |
+```sh
+npx --yes github:winzysss/skilldna#v0.2.0 init
+```
+
+This includes the skill. Use `init claude` or `init codex` to select one host. Restart the host, review the hook and trust it if you agree. Codex exposes this through `/hooks`.
+
+1. Tell the agent “Always use Three.js for new games.” An explicit decision qualifies immediately.
+2. Run `node .skilldna/app/bin/skilldna.mjs review`. Open the private local address it prints. Edit the draft, then choose **Approve skill**.
+3. After a fix, ask `/skilldna` or `$skilldna` to add the lesson to your game workflow. Review the proposed revision. Restore the previous version if you change your mind.
+
+![Local review of a camera check added to a game workflow](docs/studio.png)
+
+## What is automatic?
+
+| Input | What happens |
 | --- | --- |
-| “Bundan sonra her commit öncesi testleri çalıştır.” | One draft from an explicit decision |
-| “Just this once, write a weekly report.” | Skipped |
-| “Summarize the weekly report in five bullets.” | Draft after the same normalized request in three distinct sessions |
-| “DNA: preparing a client handoff :: List decisions; Link deliverables; Name the next owner” | Custom trigger and numbered steps |
-| “Should we always include screenshots?” | Skipped |
+| A supported standing instruction | Local rules draft a skill. |
+| The same normalized task in three different sessions | A draft appears on the third occurrence. |
+| “This time only…” | The local detector skips the instruction. |
+| “The camera clips again. Learn from this.” | A supported feedback cue asks your current assistant to consider a lesson. The assistant may need an explicit skill invocation. |
+| A new rule in a recognized topic | Review the proposed change before replacing the old rule. |
 
-The automatic path uses **local phrase matching** in English, Turkish, German, Spanish and French. It detects short instructions, not the meaning of every conversation. It cannot recognize arbitrary paraphrases or judge the quality of an AI response. The examples are tests of detection, not model benchmarks.
+The detector matches short phrases in English, Turkish, Spanish, French and German. The assistant interprets context when invoked. SkillDNA does not train a model, evaluate your game or fetch earlier chats. A correction can be ambiguous. Check suggestions before approval.
 
-For complex work, ask **`/skilldna`** in Claude Code or **`$skilldna`** in Codex to distill a procedure from the visible discussion. This uses your current agent. The [standalone skill](skills/skilldna/SKILL.md) can also draft a file manually in hosts that support custom skills. The ZIP alone does not install background hooks.
+**Local by default.** The optional hook receives each submitted prompt. Qualifying text and revisions are stored in plain text in your project. The hook makes no model calls of its own. Your assistant still processes its normal conversation. Keep private data out of skills. Installation adds project settings, ignore rules and local files. [Storage, commands and removal](docs/LEARNING.md)
 
-## Try without connecting an agent
+## Give us one example
 
-Download [the self-contained HTML file](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-demo.html) and open it in your browser. Try a Turkish instruction, approve a revision, restore it, or test your own examples. The demo uses synthetic data and resets on reload. To build it locally, run `node scripts/build.mjs` and open `docs/index.html`.
+What should your assistant remember, and what should it let go? [Send two fictional sentences](https://github.com/winzysss/skilldna/issues/new?template=case.yml), [add a test case](CONTRIBUTING.md) or [pick a first issue](https://github.com/winzysss/skilldna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
-## Your project stays in control
-
-- The prompt hook runs locally with no runtime dependencies, telemetry, model calls or transcript reads. The agent itself still handles your original prompt normally.
-- The hook receives submitted prompt text, including pasted content. Ignored inputs are not recorded. Early repeat observations keep fingerprints. **Drafts and accepted versions store qualifying text in plain text on disk.** Filters miss some sensitive inputs. Avoid private material and inspect files before sharing.
-- `init` writes a runtime under `.skilldna/`, a manual skill in each target, a `UserPromptSubmit` hook in `.claude/settings.local.json` and/or `.codex/hooks.json`, and local ignore entries in `.gitignore`. Already tracked files remain tracked. Review your diff. The configured command uses an absolute path, so run init again if you move the project.
-- Approval writes `.claude/skills/dna-*/SKILL.md` and/or `.agents/skills/dna-*/SKILL.md`. SkillDNA refuses to overwrite externally modified managed files. Same-topic revisions need review because they can replace a different preference.
-- The review server listens on loopback. Keep its private URL to yourself. Stop it with Ctrl+C. See [storage, limitations and removal](docs/LEARNING.md).
-
-## CLI
-
-Run `node .skilldna/app/bin/skilldna.mjs` with a command below after setup.
-
-| Command | Purpose |
-| --- | --- |
-| `doctor` | Check local hook registration and counts. Host trust is separate. |
-| `probe "Always check tests before a release."` | Explain detection without saving |
-| `learn "DNA: planning a sprint :: Review backlog; Estimate capacity"` | Queue a manual example |
-| `review` | Start Studio |
-| `list` / `show ID` | Inspect recorded skills |
-| `approve ID` / `dismiss ID` | Accept a draft or mute the matching instruction |
-| `undo ID` | Restore the prior version or retire a first version |
-| `uninstall` | Disconnect hooks and remove the unchanged helper. Retain skills and data. |
-
-## Contribute in your own language
-
-Start with **Contribute a case** in the demo. One fictional pair can catch a false positive for everyone. [See the first-contribution guide](CONTRIBUTING.md).
-
-From a checkout, run `node --test` and `node bin/skilldna.mjs check`. There are no dependencies to install. Read the host documentation for [Claude hooks](https://code.claude.com/docs/en/hooks), [Claude skills](https://code.claude.com/docs/en/skills), [Codex hooks](https://developers.openai.com/codex/hooks/) and [Codex skills](https://developers.openai.com/codex/skills/).
-
-MIT licensed. Independent community project.
+[MIT](LICENSE) · [Release notes](https://github.com/winzysss/skilldna/releases) · [Tests](https://github.com/winzysss/skilldna/actions) · [Claude Code hooks](https://code.claude.com/docs/en/hooks) · [Codex hooks](https://developers.openai.com/codex/hooks/)
