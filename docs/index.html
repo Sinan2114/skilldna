@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillDNA · Reusable skills for Claude Code and Codex</title>
+<meta name="description" content="Turn feedback and bug fixes into reviewable SKILL.md files. Install once, keep drafts local and reuse approved preferences across projects.">
+<link rel="canonical" href="https://winzysss.github.io/skilldna/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SkillDNA · Reusable skills for Claude Code and Codex">
+<meta property="og:description" content="Turn feedback and bug fixes into reviewable SKILL.md files. Install once, keep drafts local and reuse approved preferences across projects.">
+<meta property="og:url" content="https://winzysss.github.io/skilldna/">
+<meta property="og:image" content="https://winzysss.github.io/skilldna/banner.png">
+<meta property="og:image:alt" content="SkillDNA — Turn corrections into reusable skills">
+<meta name="theme-color" content="#faf9f4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillDNA","description":"Turn feedback and bug fixes into reviewable SKILL.md files. Install once, keep drafts local and reuse approved preferences across projects.","codeRepository":"https://github.com/winzysss/skilldna","url":"https://winzysss.github.io/skilldna/","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 20+","license":"https://github.com/winzysss/skilldna/blob/main/LICENSE","author":{"@type":"Person","name":"Winzys","url":"https://github.com/winzysss"}}</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="./"><img src="mark.svg" width="34" height="34" alt="">SkillDNA</a>
+<nav aria-label="Main">
+<a class="guide-link" href="guide.html">Guide</a>
+<a class="extra" href="https://github.com/winzysss/skilldna/blob/main/CONTRIBUTING.md">Contribute</a>
+<a class="action" href="https://github.com/winzysss/skilldna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z"/></svg>Star on GitHub</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="kicker">Claude Code &amp; Codex</div>
+<h1>Fix it once.<em>Keep the lesson.</em></h1>
+<p class="lead">SkillDNA turns feedback into reusable skills. Review a correction once, then carry it into your next project.</p>
+<div class="cta"><a class="action" href="#install">Install SkillDNA <span aria-hidden="true">↓</span></a><a href="guide.html">Read the guide</a></div>
+</div>
+<div class="art" role="group" aria-label="Example of a correction becoming a reusable check">
+<img class="helix" src="strand.svg" alt="">
+<div class="note"><div class="label">Your feedback</div>“The camera went through the wall again.”</div>
+<div class="file"><div class="filetop">SKILL.md <b>+ Draft check</b></div>
+<div class="check"><span>+</span>Back into a corner and turn. Check that the wall never hides the player.</div></div>
+</div>
+</section>
+<section class="block install" id="install">
+<div><div class="label">Quick start</div><h2>One install.<br>All your projects.</h2><p>Requires Node.js 20+ and npm.</p></div>
+<div>
+<p>Run in PowerShell or a macOS or Linux terminal.</p>
+<div class="command"><code>npx --yes github:winzysss/skilldna#v0.4.0 init --global</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>Restart your assistant and review the hook. In Codex, use <code>/hooks</code>. Open your local review queue with</p>
+<div class="command"><code>node "$HOME/.skilldna/app/bin/skilldna.mjs" review</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p class="fine">The global hook receives prompts across projects. Drafts stay on your computer in plain text. <a href="guide.html#scope">See privacy and project-only options</a>.</p>
+</div></section>
+<section class="block"><div class="label">What carries over</div><h2>Decide what sticks.</h2>
+<div class="grid">
+<div><span class="index">01 / Default</span><h3>Pick an engine.</h3><p>“Always use Three.js for new games.” Approve the draft to make this preference available in the next game.</p></div>
+<div><span class="index">02 / Exception</span><h3>Change it for a day.</h3><p>“Use Canvas just this once.” The local detector skips this instruction. Your Three.js preference stays in place.</p></div>
+<div><span class="index">03 / Correction</span><h3>Keep the fix.</h3><p>After verifying a bug fix, your assistant can draft a check to catch it earlier. Review the change before it takes effect.</p></div>
+</div></section>
+<section class="block install"><div><div class="label">Contribute</div><h2>Two sentences help.</h2></div>
+<div><p>Send one instruction to remember and one to skip, in your own language. Use invented examples and leave out private details.</p>
+<div class="cta"><a class="action" href="https://github.com/winzysss/skilldna/issues/new?template=case.yml">Add an example ↗</a><a href="https://github.com/winzysss/skilldna/issues?q=is%3Aopen+label%3A%22good+first+issue%22">First issues</a></div></div></section>
+</main>
+<footer><a href="https://github.com/winzysss/skilldna">winzysss / skilldna</a><a href="https://github.com/winzysss/skilldna/blob/main/docs/TR.md" lang="tr">Türkçe rehber</a><a href="https://github.com/winzysss/skilldna/releases">Releases</a><a href="https://github.com/winzysss/skilldna/blob/main/LICENSE">MIT license</a></footer>
+</div>
+</body>
+</html>

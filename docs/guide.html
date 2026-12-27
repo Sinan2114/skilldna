@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to reuse Claude Code and Codex skills across projects · SkillDNA</title>
+<meta name="description" content="Install SkillDNA globally or in one project, approve a SKILL.md, handle exceptions and undo a preference. Includes a hook-free option.">
+<link rel="canonical" href="https://winzysss.github.io/skilldna/guide.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to reuse Claude Code and Codex skills across projects · SkillDNA">
+<meta property="og:description" content="Install SkillDNA globally or in one project, approve a SKILL.md, handle exceptions and undo a preference. Includes a hook-free option.">
+<meta property="og:url" content="https://winzysss.github.io/skilldna/guide.html">
+<meta property="og:image" content="https://winzysss.github.io/skilldna/banner.png">
+<meta property="og:image:alt" content="SkillDNA — Turn corrections into reusable skills">
+<meta name="theme-color" content="#faf9f4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"SkillDNA","description":"Install SkillDNA globally or in one project, approve a SKILL.md, handle exceptions and undo a preference. Includes a hook-free option.","codeRepository":"https://github.com/winzysss/skilldna","url":"https://winzysss.github.io/skilldna/","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 20+","license":"https://github.com/winzysss/skilldna/blob/main/LICENSE","author":{"@type":"Person","name":"Winzys","url":"https://github.com/winzysss"}}</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="./"><img src="mark.svg" width="34" height="34" alt="">SkillDNA</a>
+<nav aria-label="Main">
+<a class="guide-link" href="./#install">Install</a>
+<a class="extra" href="https://github.com/winzysss/skilldna/blob/main/CONTRIBUTING.md">Contribute</a>
+<a class="action" href="https://github.com/winzysss/skilldna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z"/></svg>Star on GitHub</a>
+</nav>
+</header>
+<main class="guide">
+<div class="kicker">SkillDNA / Guide</div>
+<h1>How to reuse skills across Claude Code and Codex</h1>
+<p class="lead">A small example with two projects, one preference and an exception. You choose which rules become active.</p>
+<h2>1. Choose a scope</h2>
+<p>For all your projects on this computer, use Node.js 20+ and npm. The following command adds the skill and a prompt hook to both assistants. Use <code>init claude --global</code> or <code>init codex --global</code> for just one.</p>
+<div class="command"><code>npx --yes github:winzysss/skilldna#v0.4.0 init --global</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>Restart your assistant. Check the hook before trusting it. In Codex use <code>/hooks</code>. If the project already has a local installation, <a href="https://github.com/winzysss/skilldna/blob/main/docs/LEARNING.md#one-profile-for-this-computer">read the migration guide</a>.</p>
+<h2>2. Give one instruction</h2>
+<p>In your first project, say “Always use Three.js for new games.” This creates a draft. Then try “The camera went through the wall again.” A built-in template adds a check for corners to the game workflow.</p>
+<p>Use PowerShell or a POSIX shell to open the review queue.</p>
+<div class="command"><code>node "$HOME/.skilldna/app/bin/skilldna.mjs" review</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>Open the local address printed by the command. Under <strong>Drafts</strong>, check both the trigger and the procedure. Remove project details before choosing <strong>Approve for all projects</strong>.</p>
+<img src="studio.png" loading="lazy" alt="Example project review screen showing a proposed camera check alongside the existing game rule.">
+<h2>3. Start another game</h2>
+<p>In a new folder, start a fresh chat and ask for a browser game. The assistant can discover the approved skill. Current instructions take priority. “Use Canvas just this once” keeps your standing preference intact.</p>
+<p>To reverse a change, open <strong>Active</strong> and choose <strong>Restore previous</strong> or <strong>Retire skill</strong>. Resolve a pending draft first.</p>
+<h2 id="scope">Privacy and other setups</h2>
+<p>The hook receives submitted prompts. Qualifying text and revisions can be stored in plain text under <code>~/.skilldna</code>. Keep private details out. SkillDNA makes no model requests of its own. Your assistant still processes the conversation, and reflection can consume additional context and tool calls.</p>
+<h3>Only one trusted project</h3>
+<p>Instead of the global setup, run this in the project root. Remove <code>--auto</code> for basic detection.</p>
+<div class="command"><code>npx --yes github:winzysss/skilldna#v0.4.0 init --auto</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<div class="command"><code>node .skilldna/app/bin/skilldna.mjs review</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<h3>Standalone skill without hooks</h3>
+<div class="command"><code>npx skills add winzysss/skilldna --skill skilldna</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>Invoke <code>/skilldna</code> in Claude Code or <code>$skilldna</code> in Codex. Ask it to turn a verified fix into a short check. You install the resulting draft yourself.</p>
+<h3>No draft appeared?</h3>
+<p>For a global install, check the recorded hook settings and queue counts. This cannot verify your assistant’s trust decision.</p>
+<div class="command"><code>node "$HOME/.skilldna/app/bin/skilldna.mjs" doctor</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>The local detector skips questions with a question mark, long inputs, one-off instructions and some sensitive text. It matches phrases and can miss paraphrases. Assistants may also skip a suggestion.</p>
+<h3>Disconnect the global hook</h3>
+<div class="command"><code>node "$HOME/.skilldna/app/bin/skilldna.mjs" uninstall</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>Restart the host. This keeps existing data and approved skills. <a href="https://github.com/winzysss/skilldna/blob/main/docs/LEARNING.md">Read the storage and removal guide</a>.</p>
+<div class="cta"><a class="action" href="https://github.com/winzysss/skilldna">View the source ↗</a><a href="https://github.com/winzysss/skilldna/issues">Report a problem</a></div>
+</main>
+<footer><a href="https://github.com/winzysss/skilldna">winzysss / skilldna</a><a href="https://github.com/winzysss/skilldna/blob/main/docs/TR.md" lang="tr">Türkçe rehber</a><a href="https://github.com/winzysss/skilldna/releases">Releases</a><a href="https://github.com/winzysss/skilldna/blob/main/LICENSE">MIT license</a></footer>
+</div>
+</body>
+</html>
