@@ -8,11 +8,28 @@ One event arrives on standard input. The hook checks its event name and project 
 4. An ordinary action at the start or end of a four-word task can qualify after three distinct session identifiers. Punctuation, case and some polite prefixes are normalized. A manual `learn` call represents a distinct session unless you pass the same `--session`. Studio also counts each manual submission as a session.
 5. Recognized topics or matching custom scopes can propose replacements. Two drafts cannot be activated with identical normalized triggers. This is an overlap check, not a semantic conflict detector. Narrow the trigger before approval if needed. Dismissing mutes that fingerprint. Undo restores history or retires the last version.
 
+## One profile for this computer
+
+`init --global` installs the authoring skill and enables automatic drafts for both local hosts. It uses the default `~/.claude/settings.json` and `~/.codex/hooks.json` settings. It preserves other hooks. Custom host configuration directories are unsupported. This mode writes its runtime and review queue under `~/.skilldna` and approved instructions to `~/.claude/skills` and `~/.agents/skills`. It does not edit project files or sync across devices.
+
+The global hook receives prompts sent from any local project where the host allows it. A few project-specific phrases such as “in this project” are skipped. Filters are incomplete. Remove sensitive details from drafts before approval. Similar feedback can accumulate across projects. For recognized topics the hook refers to matching active skill IDs. Skill selection remains up to the assistant. Project requirements and current instructions take priority.
+
+Use these commands in PowerShell or a POSIX shell.
+
+```sh
+node "$HOME/.skilldna/app/bin/skilldna.mjs" doctor
+node "$HOME/.skilldna/app/bin/skilldna.mjs" review
+```
+
+**Existing project installations.** An enabled local installation keeps capturing its own drafts. In a trusted project directory, `node "$HOME/.skilldna/app/bin/skilldna.mjs" import . --global` queues only eligible approved procedures for a fresh review. Nothing is activated by importing. Pending changes, previous versions, original prompts and session IDs are omitted. Matching topics or triggers are skipped to avoid overwriting work. To switch capture to the user hook, run `node .skilldna/app/bin/skilldna.mjs uninstall` there. Older approved local skills remain available.
+
+**Stop user-level capture.** Run `node "$HOME/.skilldna/app/bin/skilldna.mjs" uninstall`. This leaves approved skills and data intact. Use the user runtime with `list` and `undo ID` to retire approved skills individually. Adding `--global` to the distributed CLI also selects this profile.
+
 ## Storage
 
 `.skilldna/state.json` contains at most 500 pending repeat fingerprints and 500 muted fingerprints, plus drafts, active versions and earlier versions. Hashes can still reveal predictable inputs. A qualifying draft retains its source text. A draft file is also available at `.skilldna/drafts/ID/SKILL.md`. Use Studio to edit it. Manual file edits block writes instead of being overwritten. Model training and usage tracking are outside the scope of the detector.
 
-The runtime is copied once at installation. Node must be on the host PATH. The two host settings files must be JSON objects. No global settings are touched. Hook approval and agent skill selection depend on the host. Local checks do not prove the host has trusted the hook. After restarting, submit a sample prompt in the host, then run `node .skilldna/app/bin/skilldna.mjs list`. If no draft appears, check `doctor`, verify hook trust, confirm the current folder and try `probe`.
+The runtime is copied once at installation. Node must be on the host PATH. The two host settings files must be JSON objects. Project-only installs leave user settings untouched. Hook approval and agent skill selection depend on the host. Local checks do not prove the host has trusted the hook. After restarting, submit a sample prompt in the host, then run `node .skilldna/app/bin/skilldna.mjs list`. If no draft appears, check `doctor`, verify hook trust, confirm the current folder and try `probe`.
 
 ## Disconnect or remove
 

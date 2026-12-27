@@ -8,6 +8,15 @@ Pide que tus juegos nuevos usen Three.js. Si la cámara atraviesa una pared, añ
 
 ![SkillDNA](workflow.gif)
 
+## Instalar una vez para todos los proyectos
+
+```sh
+npx --yes github:winzysss/skilldna#v0.4.0 init --global
+node "$HOME/.skilldna/app/bin/skilldna.mjs" review
+```
+
+[Instalar una vez para todos los proyectos · CLI](LEARNING.md#one-profile-for-this-computer)
+
 ## Instala la habilidad
 
 Ejecuta este comando en tu proyecto con Node.js y npm.
@@ -25,7 +34,7 @@ El asistente interpreta la conversación y redacta un SKILL.md. Revisa el alcanc
 Para detectar instrucciones en un proyecto de confianza, usa este comando en lugar del anterior. Requiere Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.3.0 init --auto
+npx --yes github:winzysss/skilldna#v0.4.0 init --auto
 ```
 
 Con `--auto`, el asistente puede guardar un borrador después de verificar una corrección. Los patrones locales de comentarios admiten inglés y turco. Revisa cada borrador antes de activarlo.

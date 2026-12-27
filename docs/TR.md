@@ -8,47 +8,45 @@ SkillDNA, Claude Code veya Codex ile konuşurken verdiğin kararları ve düzelt
 
 ![Bir oyun tercihine kamera kontrolü eklenmesi](workflow.gif)
 
-## En basit kurulum
+## Bir kez kur, tüm projelerinde kullan
 
-Node.js ve npm yüklüyse proje klasöründe çalıştır.
-
-```sh
-npx skills add winzysss/skilldna --skill skilldna
-```
-
-Claude Code’da `/skilldna`, Codex’te `$skilldna` yaz ve şunu ekle.
-
-> Oyundaki kamera sorununu az önce çözdük. Bir dahaki sefere tekrarlamamak için hangi kontrolü eklemeliyiz? Kuralı ve istisnasını göster.
-
-Asistan görünür konuşmayı yorumlar. Kalıcı olması için çıkan taslağı ayrıca kurarsın. [ZIP indir](https://github.com/winzysss/skilldna/releases/latest/download/SkillDNA-skill.zip).
-
-## Sadece oyunlarda Three.js kullanmasını istiyorsan
+Node.js 20+ ve npm yüklüyse şu komutu bir kez çalıştır.
 
 ```sh
-npx skills add winzysss/skilldna --skill threejs-games -g
+npx --yes github:winzysss/skilldna#v0.4.0 init --global
 ```
 
-Bu ayrı oyun skill’i, seçtiğin uyumlu asistanlarda kullanıcı düzeyinde kurulur. Yeni tarayıcı oyunlarında Three.js önerir. Mevcut oyunu kendiliğinden başka motora taşımaz. Otomatik öğrenme isteğe bağlıdır.
+Claude Code veya Codex’i yeniden başlat. Yeni bağlantıyı inceleyip güveniyorsan onayla. Codex’te `/hooks` komutunu kullanabilirsin.
 
-## Otomatik taslak isteyenler için
-
-Aynı projede ilk komutun yerine aşağıdakini kullan. Node 20+ ve npm gerekir.
+“Oyunlarımda Three.js kullan” yaz. İstediğin zaman aşağıdaki komutu çalıştır. Yerel bağlantıyı aç, taslağı oku ve **Approve for all projects** seç.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.3.0 init --auto
+node "$HOME/.skilldna/app/bin/skilldna.mjs" review
 ```
 
-Asistanı yeniden başlat, bağlantıyı incele. Codex’te `/hooks` üzerinden güveniyorsan onayla. “Bundan sonra oyunlarda Three.js kullan” yaz. Ardından `node .skilldna/app/bin/skilldna.mjs review` ile yerel paneli başlat. Taslağı düzenle ve **Approve skill** seç. Sonradan eklenen dersler de onay bekler. **Restore previous** önceki sürüme döner.
+Onayladığın kurallar bu bilgisayardaki diğer projelerde de kullanılabilir. Yeni klasöre kurulum gerekmez. Asistan hangi kuralların uygun olduğuna karar verir. Projeye özel gereksinimler ve yeni isteklerin önceliklidir.
+
+**Gizlilik.** Kullanıcı modu, yerel projelerde gönderdiğin mesajları işler. Uygun bulunan metinleri ve taslakları `~/.skilldna` altında açık metin olarak tutar. Özel bilgileri kurallardan çıkar. Projeye özel çalışma için yalnızca o projede `init --auto` kullanabilirsin.
+
+### Eski projeler
+
+Daha önce yerel kurulum yaptığın bir projenin klasöründe aşağıdaki komutla onaylanmış kuralları ortak inceleme listesine alabilirsin. Taslaklar ve konuşma geçmişi aktarılmaz. Mevcut ortak kurallarla aynı kapsamdaki kayıtlar atlanır.
+
+```sh
+node "$HOME/.skilldna/app/bin/skilldna.mjs" import . --global
+```
+
+O projede yerel kurulum etkinse kayıtlar oraya gider. Kullanıcı moduna geçmek için proje kökünde `node .skilldna/app/bin/skilldna.mjs uninstall` çalıştır. Daha önce onaylanan yerel skill’ler korunur.
 
 ### Her seferinde hatırlatmam gerekiyor mu?
 
-Hayır. `--auto` açıkken doğal konuşabilirsin. Örneğin “Kamera yine duvardan geçti” cümlesi, oyun taslağına köşelerde kamera testi ekler. “Daha sakin kamera hareketlerini seviyorum” dediğinde hareket tercihini de ekler. “Kamera çok sallanıyor” gibi tek bir şikâyet ise başka bir oturumda benzerini duyana kadar bekler. “Sadece bu sefer” geçici sayılır.
+Hayır. Kullanıcı modunda veya `--auto` açıkken doğal konuşabilirsin. Örneğin “Kamera yine duvardan geçti” cümlesi, oyun taslağına köşelerde kamera testi ekler. “Daha sakin kamera hareketlerini seviyorum” dediğinde hareket tercihini de ekler. “Kamera çok sallanıyor” gibi tek bir şikâyet ise başka bir oturumda benzerini duyana kadar bekler. “Sadece bu sefer” geçici sayılır.
 
 Temel algılayıcı beş dilde kısa kalıpları kontrol eder. Otomatik geri bildirim kalıpları Türkçe ve İngilizcede kamera çarpışması, kamera hareketi ve yanıt uzunluğunu kapsar. Diğer işlerde uygun bir mesaj gönderdiğinde asistanın, doğruladığı düzeltmeyi veya belirgin bir tercihi kendiliğinden taslağa çevirmesi istenir. Asistan bunu atlayabilir. Ek bağlam ve araç kullanımı normal asistan kotanı kullanabilir.
 
-Model yeniden eğitilmez. Onayladığın kurallar bu projede kullanılır. Kabul edilen cümleler ve taslaklar diskte açık metin olarak saklanır. Hassas bilgileri kullanma. Temel algılamaya dönmek için aynı kurulumu `--auto` olmadan tekrarla.
+Model yeniden eğitilmez. Kullanıcı modundaki tercihler bu bilgisayarda kalır.
 
-`node .skilldna/app/bin/skilldna.mjs uninstall` bağlantıyı kaldırır. Verileri ve onaylanan skill’leri korur.
+`node "$HOME/.skilldna/app/bin/skilldna.mjs" uninstall` kullanıcı bağlantısını kaldırır. Verileri ve onaylanan skill’leri korur.
 
 ## Kod bilmeden katkı ver
 

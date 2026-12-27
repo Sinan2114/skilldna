@@ -73,7 +73,10 @@ function paint(){
   }
   const watched=db.watching;
   $('hint').textContent='Repeat detection · '+watched+' waiting for more evidence. A task needs three different sessions. Explicit instructions qualify immediately.';
-  $('footer').textContent='Project only · '+db.targets.join(' + ')+' · Refresh to see new inputs';
+  $('mode').textContent=db.global?'All projects':'Local project';
+  $('subtitle').textContent=db.global?'Approved skills are available in all projects on this computer. Remove private details before approval.':'Review proposed instructions before they reach your agents.';
+  $('storage').textContent='Each submission is a manual session. Qualifying instructions are stored '+(db.global?'in your user profile.':'in this project.');
+  $('footer').textContent=(db.global?'All projects':'Project only')+' · '+db.targets.join(' + ')+' · Refresh to see new inputs';
   if(!s){
     d.append(node('h2',tab==='draft'?'No drafts waiting':'No active skills'),
       node('p',tab==='draft'?'Try a standing instruction or repeat a task in three sessions.':'Approve a draft to see it here.'),
@@ -133,7 +136,7 @@ function paint(){
       notify(({approve:'Skill activated',undo:'Last approval undone',dismiss:'Draft dismissed'}[type]));
     }catch(err){notify(err.message)}
   };
-  const approve=button('Approve skill','accent',()=>change('approve'));
+  const approve=button(db.global?'Approve for all projects':'Approve skill','accent',()=>change('approve'));
   const download=button('Download','outline',()=>blobDownload('SKILL.md',pre.textContent));
   if(isDraft)actions.append(approve);
   actions.append(download);
@@ -148,8 +151,6 @@ function paint(){
   }
   preview();d.append(actions);
 }
-$('mode').textContent='Local project';
-$('subtitle').textContent='Review proposed instructions before they reach your agents.';
 $('reload').textContent='Refresh';
 $('reload').onclick=()=>reset().catch(err=>notify(err.message));
 for(const id of ['pending','active'])$(id).onclick=()=>{
@@ -165,7 +166,6 @@ function trace(){
   $('capture').disabled=signal.kind==='ignore';
   $('capture').textContent=signal.kind==='repeat'?'Count as one session':'Add to review';
 }
-$('storage').textContent='Each submission is a manual session. Qualifying instructions are stored in this project.';
 $('try').onclick=()=>{trace();$('lab').showModal()};
 $('custom').onclick=()=>{sample.value='DNA: preparing a client handoff :: List open decisions; Link the final files; Identify the next owner';trace()};
 sample.oninput=trace;
