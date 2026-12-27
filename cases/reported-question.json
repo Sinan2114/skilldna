@@ -1,0 +1,5 @@
+{
+  "learn": "Always include a reproduction step in code reviews.",
+  "skip": "Should we always include a reproduction step in code reviews?",
+  "why": "A question does not establish a decision."
+}

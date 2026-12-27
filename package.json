@@ -1,0 +1,38 @@
+{
+  "name": "@winzysss/skilldna",
+  "version": "0.1.0",
+  "description": "Turn recurring Claude Code and Codex instructions into reviewable, versioned project skills.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "skilldna": "bin/skilldna.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "cases",
+    "packs",
+    "studio",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/skilldna.mjs demo",
+    "check": "node bin/skilldna.mjs check",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winzysss/skilldna.git"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "agent-skills",
+    "developer-tools",
+    "skill-creator"
+  ]
+}

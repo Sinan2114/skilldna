@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillDNA"
+  short_description: "Turn decisions into reviewable project skills"
+  default_prompt: "Use $skilldna to turn our recurring workflow into a draft with a clear scope and a counterexample."

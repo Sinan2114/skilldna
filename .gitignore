@@ -1,0 +1,10 @@
+node_modules/
+.skilldna/
+.env*
+*.tgz
+*.zip
+.DS_Store
+.claude/settings.local.json
+.codex/hooks.json
+.agents/skills/dna-*/
+.claude/skills/dna-*/

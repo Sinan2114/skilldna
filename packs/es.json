@@ -1,0 +1,44 @@
+{
+  "name": "Español",
+  "durable": [
+    "a partir de ahora",
+    "siempre",
+    "nunca",
+    "cada vez que",
+    "de ahora en adelante",
+    "por defecto"
+  ],
+  "temporary": [
+    "solo esta vez",
+    "esta vez",
+    "por ahora",
+    "solo hoy",
+    "en este ejemplo",
+    "temporalmente"
+  ],
+  "actions": [
+    "escribe",
+    "usa",
+    "revisa",
+    "genera",
+    "ejecuta",
+    "compara",
+    "resume",
+    "crea",
+    "añade",
+    "verifica",
+    "incluye",
+    "muestra",
+    "utiliza",
+    "prepara",
+    "analiza",
+    "traduce",
+    "comprueba",
+    "responde",
+    "busca",
+    "lista",
+    "haz"
+  ],
+  "positive": "A partir de ahora, revisa las pruebas antes de publicar.",
+  "negative": "Solo esta vez, revisa las pruebas antes de publicar."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Deutsch",
+  "durable": [
+    "ab jetzt",
+    "immer",
+    "jedes mal",
+    "von nun an",
+    "standardmäßig",
+    "ab sofort"
+  ],
+  "temporary": [
+    "nur dieses mal",
+    "diesmal",
+    "für heute",
+    "nur heute",
+    "vorübergehend",
+    "für diese aufgabe"
+  ],
+  "actions": [
+    "prüfe",
+    "teste",
+    "erstelle",
+    "nutze",
+    "verwende",
+    "schreibe",
+    "vergleiche",
+    "zeige",
+    "führe",
+    "starte",
+    "ergänze",
+    "erkläre",
+    "liste",
+    "untersuche",
+    "antworte",
+    "schreib"
+  ],
+  "positive": "Ab jetzt prüfe die Tests vor jedem Release.",
+  "negative": "Nur dieses Mal prüfe die Tests vor dem Release."
+}

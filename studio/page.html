@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillDNA · Studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="logo"><svg aria-hidden="true" width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 4c0 16 24 16 24 32M29 4C29 20 5 20 5 36"/><path d="M8 7h18M12 13h10M12 27h10M8 33h18" stroke-width="2"/></svg>SkillDNA</strong>
+    <span id="mode"></span>
+    <nav><button id="contribute" class="plain">Contribute a case</button><button class="outline" id="try">Try an instruction</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Skill review</h1><p id="subtitle"></p></div>
+    <button class="plain" id="reload">Refresh</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="switch"><button id="pending">Drafts</button><button id="active">Active</button></div>
+      <div id="queue"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <section id="detail" aria-label="Skill details"></section>
+  </div>
+  <footer><span id="footer"></span><span>SkillDNA v0.1.0</span></footer>
+</main>
+<dialog id="lab">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2>Try an instruction</h2>
+  <p>Check what the local rules would learn. Short, single-line instructions work best.</p>
+  <div class="examples"><button id="tr">Türkçe</button><button id="once">One-off</button><button id="repeat">Repeated task</button><button id="custom">Custom workflow</button></div>
+  <label>Instruction<textarea rows="3" id="sample" maxlength="480"></textarea></label>
+  <p class="notice" id="trace" aria-live="polite"></p>
+  <button id="capture" class="accent">Add to review</button>
+  <small id="storage"></small>
+</dialog>
+<dialog id="pair">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2>Teach one distinction</h2>
+  <p>Use invented examples only. Change the smallest detail that changes the intent.</p>
+  <label>Should become a draft<textarea id="learnText" rows="2">Always check links before publishing a release.</textarea></label>
+  <label>Should stay temporary<textarea id="skipText" rows="2">Just this once, check links before publishing a release.</textarea></label>
+  <label>Why?<input id="why" value="A single release is not a standing instruction."></label>
+  <p class="notice" id="verdict" aria-live="polite"></p>
+  <div class="actions"><button id="savePair" class="accent">Download case</button><button id="copyPair" class="outline">Copy JSON</button></div>
+  <small>Paste passing examples into <a href="https://github.com/winzysss/skilldna/new/main/cases" target="_blank" rel="noreferrer">a new case on GitHub</a> or <a href="https://github.com/winzysss/skilldna/issues/new?template=case.yml" target="_blank" rel="noreferrer">report a mismatch</a>. Nothing is posted automatically.</small>
+</dialog>
+<div id="toast" role="status"></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

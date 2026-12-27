@@ -1,0 +1,41 @@
+{
+  "name": "Français",
+  "durable": [
+    "à partir de maintenant",
+    "désormais",
+    "toujours",
+    "à chaque fois",
+    "par défaut",
+    "dorénavant"
+  ],
+  "temporary": [
+    "cette fois",
+    "pour cette fois",
+    "pour le moment",
+    "juste aujourd’hui",
+    "temporairement"
+  ],
+  "actions": [
+    "vérifie",
+    "écris",
+    "utilise",
+    "compare",
+    "teste",
+    "exécute",
+    "prépare",
+    "crée",
+    "ajoute",
+    "fais",
+    "explique",
+    "résume",
+    "affiche",
+    "réponds",
+    "analyse",
+    "génère",
+    "traduis",
+    "inclus",
+    "lance"
+  ],
+  "positive": "Désormais, vérifie les tests avant chaque publication.",
+  "negative": "Cette fois, vérifie les tests avant la publication."
+}

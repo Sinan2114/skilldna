@@ -1,0 +1,31 @@
+name: Missed or unwanted draft
+description: Show a learning mistake with two fictional examples. Türkçe yazabilirsin.
+title: "[Detection] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Never include private conversations or credentials.
+  - type: input
+    id: language
+    attributes:
+      label: Language / Dil
+    validations:
+      required: true
+  - type: textarea
+    id: learn
+    attributes:
+      label: Should create a draft / Kalıcı talimat
+    validations:
+      required: true
+  - type: textarea
+    id: skip
+    attributes:
+      label: Should skip / Tek seferlik istek
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and why it matters / Gözlem
+    validations:
+      required: true
