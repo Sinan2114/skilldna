@@ -11,7 +11,7 @@
   <div class="wrap bar">
     <strong class="logo"><svg aria-hidden="true" width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 4c0 16 24 16 24 32M29 4C29 20 5 20 5 36"/><path d="M8 7h18M12 13h10M12 27h10M8 33h18" stroke-width="2"/></svg>SkillDNA</strong>
     <span id="mode"></span>
-    <nav><button id="contribute" class="plain">Contribute a case</button><button class="outline" id="try">Add instruction</button></nav>
+    <nav><button id="browse" class="plain">Library</button><button id="contribute" class="plain">Contribute a case</button><button class="outline" id="try">Add instruction</button></nav>
   </div>
 </header>
 <main class="wrap">
@@ -27,8 +27,15 @@
     </div>
     <section id="detail" aria-label="Skill details"></section>
   </div>
-  <footer><span id="footer"></span><span>SkillDNA v0.4.0</span></footer>
+  <footer><span id="footer"></span><span>SkillDNA v0.5.0</span></footer>
 </main>
+<dialog id="library" aria-labelledby="library-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="library-title">Skill library</h2>
+  <p>Choose a starting point. Read and edit the draft before activating it.</p>
+  <div id="entries"></div>
+  <p id="library-note" role="status"></p>
+</dialog>
 <dialog id="lab">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <h2>Add instruction</h2>

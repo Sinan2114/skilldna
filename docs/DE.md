@@ -11,7 +11,7 @@ Du möchtest neue Spiele mit Three.js bauen. Wenn die Kamera durch eine Wand fä
 ## Einmal für alle Projekte installieren
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --global
+npx --yes github:winzysss/skilldna#v0.5.0 setup
 node "$HOME/.skilldna/app/bin/skilldna.mjs" review
 ```
 
@@ -34,7 +34,7 @@ Der Assistent erstellt aus dem aktuellen Gespräch einen SKILL.md-Entwurf. Prüf
 Verwende dafür im vertrauenswürdigen Projekt stattdessen diesen Befehl mit Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --auto
+npx --yes github:winzysss/skilldna#v0.5.0 init --auto
 ```
 
 Mit `--auto` kann der Assistent nach einer geprüften Korrektur selbst einen Entwurf speichern. Die lokalen Feedbackmuster unterstützen Englisch und Türkisch. Prüfe jeden Entwurf vor der Aktivierung.

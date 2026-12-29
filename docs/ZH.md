@@ -11,7 +11,7 @@
 ## 一次安装，在所有项目中使用
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --global
+npx --yes github:winzysss/skilldna#v0.5.0 setup
 node "$HOME/.skilldna/app/bin/skilldna.mjs" review
 ```
 
@@ -34,7 +34,7 @@ Claude Code → `/skilldna` · Codex → `$skilldna`
 如需自动检测，请在可信项目中改用以下命令。需要 Node.js 20+。
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --auto
+npx --yes github:winzysss/skilldna#v0.5.0 init --auto
 ```
 
 启用 `--auto` 后，助手可以在验证修复后自动保存草稿。本地反馈模板支持英语和土耳其语。请在启用前审核草稿。

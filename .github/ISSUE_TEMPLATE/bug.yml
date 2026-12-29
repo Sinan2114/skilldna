@@ -12,7 +12,9 @@ body:
       options:
         - Claude Code
         - Codex
-        - Both assistants
+        - Cursor
+        - Copilot (skills only)
+        - Multiple assistants
         - CLI or local review page
     validations:
       required: true
@@ -31,7 +33,7 @@ body:
     id: environment
     attributes:
       label: Operating system and versions, if known
-      placeholder: Windows 11, Node 22, SkillDNA 0.4.0
+      placeholder: Windows 11, Node 22, SkillDNA 0.5.0
   - type: textarea
     id: steps
     attributes:

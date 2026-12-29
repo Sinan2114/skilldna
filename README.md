@@ -1,10 +1,10 @@
 ![SkillDNA — Turn corrections into reusable skills](docs/banner.png)
 
-[**Setup guide**](https://winzysss.github.io/skilldna/guide.html) · [Latest release](https://github.com/winzysss/skilldna/releases/latest) · [First contributions](https://github.com/winzysss/skilldna/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+[**Setup guide**](https://winzysss.github.io/skilldna/guide.html) · [Listed in Agent Skills Navigator](https://github.com/MertGedik35/agent-skills-navigator/blob/main/docs/categories/agents.md) · [Latest release](https://github.com/winzysss/skilldna/releases/latest) · [First contributions](https://github.com/winzysss/skilldna/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 **[English](README.md) · [Türkçe](docs/TR.md) · [简体中文](docs/ZH.md) · [Español](docs/ES.md) · [Deutsch](docs/DE.md) · [Français](docs/FR.md)**
 
-**SkillDNA** turns corrections into reusable skills for **Claude Code** and **Codex**. Install once and reuse approved preferences across projects. You can read, edit and undo each rule.
+**SkillDNA** turns corrections into reusable skills for **Claude Code** and **Codex**. Install once and reuse approved preferences across projects. Cursor can capture local drafts and Copilot can read approved skills. You can read, edit and undo each rule.
 
 > “Use Three.js whenever we build games.”
 >
@@ -19,12 +19,14 @@ Keep the engine choice. Add a camera check. Say “use Canvas just this once” 
 
 ![Illustrated walkthrough of a Three.js preference and a camera check being approved together](docs/workflow.gif)
 
+**New in v0.5** · Two sessions, one lesson. If you say “The contact form submits twice” and later “Form iki kez gönderiliyor”, the local matcher can propose a single double-submit test. Review the check before it reaches your assistants. [How matching works](docs/LEARNING.md#learning-from-a-correction)
+
 ## Install once for all projects
 
 With Node.js 20+ and npm, run this once on your computer.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --global
+npx --yes github:winzysss/skilldna#v0.5.0 setup
 ```
 
 1. Restart Claude Code or Codex and review the new hook. In Codex use `/hooks`.
@@ -35,14 +37,18 @@ npx --yes github:winzysss/skilldna#v0.4.0 init --global
 node "$HOME/.skilldna/app/bin/skilldna.mjs" review
 ```
 
+You can also run the same npx command with `studio` in place of `setup` to review the global queue.
+
 Now start a game in another project. Both assistants can discover the approved skill. A one-off request for Canvas still wins. No setup is needed in that folder.
+
+**Library** offers five editable examples, including form retries, narrow layouts and regression tests. Choose one to queue a local draft. **Active** flags older rules for review after 90 days. A possible conflict with an existing tool choice shows both versions together. Nothing expires automatically.
 
 **Scope and privacy.** The global hook receives prompts across local projects. It can save qualifying text in plain text in your home folder and ask your current assistant to draft a lesson after a verified fix. This may use additional context and tool calls. Review is required before activation. [Bring in older skills, change scope or disconnect](docs/LEARNING.md#one-profile-for-this-computer).
 
 <details>
 <summary>Other setups</summary>
 
-Use `init claude --global` or `init codex --global` to choose a single assistant. For project-only capture run `npx --yes github:winzysss/skilldna#v0.4.0 init --auto` in a trusted project. Omit `--auto` for basic detection.
+On a fresh profile, replace `setup` with `setup claude`, `setup codex`, `setup cursor` or `setup copilot` to choose one. **setup all** adds all four. Rerunning setup upgrades the installed runtime, keeps prior targets and adds any newly selected ones. [Host details](docs/LEARNING.md#host-support). For project-only capture run `npx --yes github:winzysss/skilldna#v0.5.0 init --auto` in a trusted project. Omit `--auto` for basic detection.
 
 </details>
 
@@ -77,7 +83,7 @@ With automatic drafts enabled, open **Drafts** to review a change. Under **Activ
 | “I prefer short answers.” | With automatic drafts, a matching preference creates a draft immediately. |
 | A new rule in a recognized topic | Review the proposed change before replacing the old rule. |
 
-The basic detector covers five languages. Local feedback templates cover camera clipping, camera motion and reply length in English and Turkish. Your assistant handles broader context. SkillDNA does not train a model, evaluate your game or fetch earlier chats. Check suggestions before approval.
+The basic detector covers five languages. A small English/Turkish classifier recognizes similar descriptions of camera, response length, form, layout and test problems. For other corrections, Claude Code or Codex can group paraphrases by meaning or draft a check after verifying a fix. The assistant can miss a lesson or choose the wrong label. SkillDNA does not train a model, evaluate your game or fetch earlier chats. Check suggestions before approval.
 
 **Local by default.** The optional hook receives each submitted prompt. Qualifying text and revisions are stored in plain text in the selected profile or project. The hook makes no model calls of its own. Your assistant still processes its normal conversation. Keep private data out of skills. The installer adds host settings and local files. [Storage, commands and removal](docs/LEARNING.md)
 

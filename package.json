@@ -1,7 +1,7 @@
 {
   "name": "@winzysss/skilldna",
-  "version": "0.4.0",
-  "description": "Turn corrections into reviewable Claude Code and Codex skills across projects.",
+  "version": "0.5.0",
+  "description": "Turn corrections and verified fixes into reusable skills for Claude Code, Codex, Cursor and Copilot.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -30,6 +30,8 @@
     "claude-code",
     "codex",
     "agent-skills",
+    "cursor",
+    "github-copilot",
     "developer-tools",
     "skill-creator"
   ]

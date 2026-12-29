@@ -16,6 +16,24 @@ test('one-time instructions override strong signals',()=>{
     assert.equal(c(s).text,undefined);
   }
 });
+test('embedded examples are not instructions, but apostrophes inside words are allowed',()=>{
+  for(const text of [
+    "Kullanıcı 'her zaman npm kullan' derse bunu açıklayan bir test yaz.",
+    "Write a test for the phrase 'always use npm'.",
+    'Explain ‘always use pnpm’ to a new developer.',
+    'Translate «always use npm» into French.',
+    'Translate 「always use npm」 into Japanese.',
+    "Write a test for ('always use npm')."
+  ]) {
+    assert.equal(c(text).kind,'ignore',text);
+    assert.equal(c(text).text,undefined);
+  }
+  for(const text of [
+    "Always check the user's settings before updating the team's defaults.",
+    "Her zaman API'nin ve UI'ın testlerini çalıştır.",
+    'Always check the user’s settings before updating the team’s defaults.'
+  ]) assert.equal(c(text).kind,'explicit',text);
+});
 test('English and Turkish cues yield useful triggers',()=>{
   assert.equal(c('Bundan sonra proje fikri önerirken rakipleri araştır.').topic,'idea-research');
   assert.equal(c('Always check the diff before a commit.').topic,'commit');

@@ -88,6 +88,7 @@ test('one-off, hypothetical, private and nested events never start auto reflecti
   const {root,say}=project(t);
   for(const text of ['Sadece bu sefer daha kısa cevap ver','Kamera yine duvardan geçti mi?',
     'I prefer a@example.com','“I prefer short answers”','Mesela kamera yine duvardan geçti.',
+    "Write a test for 'always use npm'.",'Explain ‘always use pnpm’ to a new developer.',
     'Bunu kaydetme, bundan sonra oyunlarda Three.js kullan.',"Don't remember this, always use Three.js.",
     'The camera is too shaky.\nPasted message','Kısa cevapları seviyorum?'])
     assert.equal(say(text),'',text);
@@ -101,7 +102,9 @@ test('ordinary work prompts receive a fixed reflection hint until auto is disabl
   const input='Checkout has a double submission error.';
   const hint=JSON.parse(say(input)).hookSpecificOutput;
   assert.equal(hint.hookEventName,'UserPromptSubmit');
-  assert.equal(hint.additionalContext,reflection);
+  assert(hint.additionalContext.startsWith(reflection));
+  assert.match(hint.additionalContext,/session code [a-f0-9]{24}\./);
+  assert(!hint.additionalContext.includes('session code one'));
   assert(!hint.additionalContext.includes('Checkout'));
   assert.equal(read(path.join(root,'.skilldna/state.json')),null);
   init(root,targets);

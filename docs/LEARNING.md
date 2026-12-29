@@ -3,7 +3,7 @@
 One event arrives on standard input. The hook checks its event name and project boundary. It uses the submitted prompt, not transcript files or assistant replies. Host-generated turns can sometimes look like user messages. Treat every candidate as untrusted until reviewed.
 
 1. Skip multi-line inputs, more than 480 characters, questions with a question mark, common personal data patterns, and certain quotes or commands. The skip list is intentionally incomplete.
-2. A temporary cue in any pack wins over a durable cue. Matching uses Unicode normalization, lowercase and whole words. No stemming, semantic retrieval or translation.
+2. A temporary cue in any pack wins over a durable cue. Matching uses Unicode normalization, lowercase and whole words. This phrase check is separate from the feedback classifier and assistant reasoning.
 3. A structured `DNA: scope :: action; action` request supplies its own trigger. Otherwise a durable cue plus an action from the same pack makes a draft. A built-in topic suggests a trigger. Unrecognized topics use a generic editable trigger.
 4. An ordinary action at the start or end of a four-word task can qualify after three distinct session identifiers. Punctuation, case and some polite prefixes are normalized. A manual `learn` call represents a distinct session unless you pass the same `--session`. Studio also counts each manual submission as a session.
 5. Recognized topics or matching custom scopes can propose replacements. Two drafts cannot be activated with identical normalized triggers. This is an overlap check, not a semantic conflict detector. Narrow the trigger before approval if needed. Dismissing mutes that fingerprint. Undo restores history or retires the last version.
@@ -35,16 +35,36 @@ The runtime is copied once at installation. Node must be on the host PATH. The t
 
 Run `node .skilldna/app/bin/skilldna.mjs uninstall` first. This removes the installed event handlers and unmodified helper skills. It leaves unrelated settings, your active generated files, local storage and ignore entries in place. Stop the server and restart your host. After reviewing any data you need, remove only the SkillDNA-owned folders you no longer want. Keep settings files that contain other entries. If the process stopped during a write, verify no SkillDNA process is running before manually removing a stale `.skilldna/write.lock`.
 
-Re-run the same init command to reconnect the same hosts. To choose different hosts, disconnect and move the old local storage aside first. Generated files are never silently imported as new history.
+Run the same setup command to reconnect the same hosts. To add hosts to an existing global profile use the desired setup option. Generated files are never silently imported as new history.
 
 ## Learning from a correction
 
-Basic `init` can send a short reminder for some feedback cues. Opt in with `init --auto` for two additional behaviors.
+Basic `init` can send a short reminder for some feedback cues. Opt in with `init --auto` to enable the following behaviors.
 
-1. [Local feedback templates](../lib/auto.mjs) recognize full English and Turkish examples for camera clipping, camera motion and reply length. A clear preference or recurrence marker such as “again” qualifies immediately. Otherwise two different session IDs must match the same template. Only fingerprints are needed while waiting. A matching draft contains a predefined check. It can extend one existing workflow in the topic. Ambiguous matches are skipped. A report is evidence for a proposed check, not proof of a fix.
-2. For ordinary eligible prompts outside these templates, `UserPromptSubmit` adds a fixed instruction to the current assistant. It asks the assistant to finish the task and use the installed skill to save a scoped draft when there is a verified fix, a clear lasting preference or converging corrections. The assistant may skip this. The hook itself cannot observe test results. This can increase host context and tool usage. There is no separate model call or transcript scan by SkillDNA.
+1. The local detector checks short English and Turkish feedback against six sets of examples. For unfamiliar wording, a [nearest-neighbour classifier](../lib/intent.mjs) compares words and character trigrams weighted by inverse document frequency. A topic cue, a minimum score and a margin over other topics limit weak guesses. It knows about camera clipping, shake, reply length, duplicate submissions, mobile overflow and flaky tests. A recurrence marker or explicit preference can create a draft immediately. Otherwise it needs two distinct sessions. It can miss negation or guess wrong.
+2. For other eligible prompts, the hook asks the running Claude Code or Codex assistant to compare the intended correction by meaning. The assistant can choose a generic label, reuse it for a paraphrase in another language and send a short proposed check. The first report saves only the label and a session fingerprint. A second distinct session with the same label can create a draft. At most 50 pending labels are retained. The host can miss the match. Labels and proposed checks are untrusted, and the session code is a counting aid only.
+3. After a verified bug fix the assistant can call `reflect` with a scope or ID, an action and the expected result. This writes a check for review. SkillDNA cannot verify the assistant ran the test. Check the evidence in your chat. A new check can be appended to a known rule without changing the active copy until approval.
 
-Auto mode skips questions with a question mark, recognized one-off wording, some hypothetical openings and filtered content. Common requests such as “don't save” and “bunu kaydetme” suppress the hook for that message. These filters are incomplete. Drafts can contain plain text. Review before activation. Re-run `init` with the same target selection and omit `--auto` to keep basic detection, or use `uninstall` to disconnect. Both preserve existing data.
+The local process makes no model requests, reads no transcripts and downloads no model weights. Your active assistant can consume context and tool calls under its existing settings. Do not include private text in labels or instructions. Auto mode skips recognized one-off wording, questions, common sensitive inputs and requests to skip learning. Its safeguards are incomplete.
+
+## Host support
+
+| Tool | Personal skills | What happens when you send a prompt |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills` | UserPromptSubmit runs the local detector and can request reflection |
+| Codex | `~/.agents/skills` | UserPromptSubmit runs the local detector and can request reflection |
+| Cursor | `~/.cursor/skills` | beforeSubmitPrompt runs the local detector for single-root workspaces. No reflection hint |
+| GitHub Copilot | `~/.copilot/skills` | Personal skills only, no hook |
+
+`setup` starts with Claude Code and Codex. A fresh `setup cursor` or `setup copilot` selects only that tool. `setup all` adds all four. On upgrade, targets are additive and existing approvals are copied to new destinations. Some clients can also discover the shared .agents directory. Use only the hosts you need. Cursor adds an entry in `~/.cursor/hooks.json` and preserves unrelated entries. Project-only setup supports Claude Code and Codex. Check trust settings and restart after installation. Host support varies by version. A successful doctor check tests file configuration only.
+
+## Review and undo
+
+Open Studio with `node "$HOME/.skilldna/app/bin/skilldna.mjs" review`. Library contains five example skills in this release. Select one to review, edit or dismiss it. Library drafts use their own scope and can overlap a personal preference. No automatic activation or community uploads.
+
+When a draft replaces an active rule, Studio flags possible conflicts in selected game engines, package managers, test tools, verbosity and negation. Read both rules. Approving a replacement can remove earlier steps. These checks are heuristic. Use Restore previous to roll back. After 90 days, or when an older release lacks an approval date, Review due is a reminder. Still current resets the date. Nothing expires automatically.
+
+## Command reference
 
 For explicit context-based review, invoke the skill with `/skilldna` in Claude Code or `$skilldna` in Codex. The assistant considers the conversation it can see. If a lesson belongs with an existing skill, it can use `lesson ID "Check camera movement near walls"` to append a check. This keeps the existing steps in a draft until review. A reversal is a different change. Inspect active rules before replacing them.
 

@@ -100,3 +100,60 @@ test('legacy project owns capture and only active versions import as drafts',t=>
   assert.deepEqual(state(a),before);
   assert(!JSON.stringify(event(b,'Make a game.')).includes(result.items[0].id));
 });
+
+test('setup extends a profile without losing settings, drafts or active skills',t=>{
+  const {home,a,call,cli}=setup(t);
+  const settings=path.join(home,'.cursor/hooks.json');
+  const original={version:1,hooks:{beforeSubmitPrompt:[{command:'preserve'}]}};
+  write(settings,JSON.stringify(original));
+  cli('setup','codex');
+  const {id}=cli('learn','Always use Three.js for games.');
+  cli('approve',id);
+  cli('setup','all');
+  cli('setup');
+  assert.equal(cli('doctor').targets.length,4);
+  assert(cli('doctor').targets.every(t=>t.installed));
+  assert.equal(json(settings).hooks.beforeSubmitPrompt.length,2);
+  assert(json(settings).hooks.beforeSubmitPrompt[1].command.endsWith(' hook cursor'));
+  const script=path.join(home,'.skilldna/app/bin/skilldna.mjs');
+  const cursor=(prompt,workspace_roots=[a])=>call(a,['hook','cursor'],JSON.stringify({
+    hook_event_name:'beforeSubmitPrompt',conversation_id:'test',prompt,workspace_roots
+  }),script);
+  assert.deepEqual(cursor('The contact form submits twice again.'),{continue:true});
+  const db=state(home);
+  assert.equal(db.items.length,2);
+  assert.match(db.items[0].draft.rule,/Submit the form/);
+  assert.deepEqual(cursor('Always use npm for dependencies.',[a,home]),{continue:true});
+  assert.deepEqual(state(home),db);
+  const {id:lib}=call(a,['library','narrow-layouts','--json'],undefined,script);
+  cli('approve',lib);
+  for(const dir of ['.agents','.claude','.cursor','.copilot']) {
+    assert.match(read(path.join(home,dir,'skills',id,'SKILL.md')),/Three.js/);
+    assert.match(read(path.join(home,dir,'skills',lib,'SKILL.md')),/320/);
+  }
+  cli('uninstall');
+  assert.deepEqual(json(settings),original);
+  assert.deepEqual(cursor('Always use npm for dependencies.'),{continue:true});
+});
+test('two assistant-matched corrections can become a local draft across projects',t=>{
+  const {cli,home,a,b,event}=setup(t);
+  cli('setup');
+  const code=(dir,prompt,session)=>event(dir,prompt,session).hookSpecificOutput.additionalContext.match(/session code ([0-9a-f]{24})/)[1];
+  const one=code(a,'The source belongs beside the claim.','first-chat');
+  const two=code(b,'Kaynağı ilgili cümlenin yanına koy.','second-chat');
+  const notice=(session,rule)=>cli('notice','inline-citations','citing sources in reports',rule,'--session',session);
+  assert.equal(notice(one,'Place citations by the claim.').kind,'watch');
+  assert.equal(notice(one,'Put the source beside the claim.').kind,'watch');
+  assert.deepEqual(cli('concepts'),['inline-citations']);
+  assert(!JSON.stringify(state(home)).includes('claim'));
+  assert(!JSON.stringify(state(home)).includes('first-chat'));
+  assert.equal(notice(two,'Keep links next to each supported claim.').kind,'draft');
+  assert.deepEqual(cli('concepts'),[]);
+  const item=state(home).items[0];
+  assert.equal(item.draft.count,2);
+  assert.equal(item.active,undefined);
+  cli('dismiss',item.id);
+  assert.equal(notice(two,'Keep sources adjacent.').kind,'ignore');
+  assert.throws(()=>notice('none','Keep sources adjacent.'));
+  assert.throws(()=>notice(one,'Only in this project keep sources adjacent.'));
+});

@@ -27,7 +27,7 @@ Use invented examples. Never include personal conversations, private code, real 
 - Copy [packs/es.json](packs/es.json) for a language you know. Include durable cues, one-off exceptions, action verbs and an example pair. Explain ambiguous phrases.
 - Add a paraphrase to [automatic feedback](lib/auto.mjs). Use `feedback` for a correction that should repeat and `taste` for a clear lasting preference. Include a nearby negative example in [the tests](test/auto.test.mjs).
 - Add a short fictional failure and the observable check that prevents it to an appropriate workflow. Avoid universal rules from one person's taste.
-- For the [community library](skills/README.md), create `skills/your-name/SKILL.md`. Keep the folder and frontmatter name identical. Include a narrow description, an example trigger and an exception. Start with Markdown only. Each entry must solve a distinct task. Explain how you tested it.
+- For the [community library](skills/README.md), create `skills/your-name/SKILL.md`. Keep the folder and frontmatter name identical. Include a narrow description, an example trigger and an exception. Use a single-line description (up to 340 characters), a short Markdown body (up to 3,000 characters) and a heading. Test with `node bin/skilldna.mjs library`. The catalog reads SKILL.md files directly. Each entry must solve a distinct task. Explain how you tested it.
 
 Run `node --test` and `node bin/skilldna.mjs check` with Node 20+. No install is needed. Maintain project scope and review before activation. Never commit `.skilldna/`, local host settings or copied transcripts.
 

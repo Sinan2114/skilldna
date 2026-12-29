@@ -11,7 +11,7 @@ Vous préférez Three.js pour vos nouveaux jeux. Si la caméra traverse un mur, 
 ## Installer une fois pour tous les projets
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --global
+npx --yes github:winzysss/skilldna#v0.5.0 setup
 node "$HOME/.skilldna/app/bin/skilldna.mjs" review
 ```
 
@@ -34,7 +34,7 @@ Votre assistant interprète la conversation et propose un fichier SKILL.md. Vér
 Pour activer la détection dans un projet de confiance, utilisez plutôt cette commande avec Node.js 20+.
 
 ```sh
-npx --yes github:winzysss/skilldna#v0.4.0 init --auto
+npx --yes github:winzysss/skilldna#v0.5.0 init --auto
 ```
 
 Avec `--auto`, l’assistant peut enregistrer un brouillon après avoir vérifié une correction. Les modèles locaux de retour utilisateur couvrent l’anglais et le turc. Relisez chaque brouillon avant de l’activer.

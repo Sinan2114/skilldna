@@ -36,12 +36,16 @@ async function request(action){
 }
 async function reset(){
   if(!leave())return;
+  $('toast').textContent='';
   await request({type:'state'});
   selected='';
   tab=db.items.some(s=>s.draft)||!db.items.length?'draft':'active';
   paint();
 }
 function badge(s){
+  if(tab==='draft' && s.review.conflict)return node('span','Check conflict','badge revision');
+  if(tab==='active' && s.review.reviewDue)return node('span','Review due','badge revision');
+  if(tab==='draft' && s.draft.reason==='Regression check')return node('span','Check','badge live');
   if(tab==='active')return node('span','Active','badge live');
   if(s.active)return node('span','Revision','badge revision');
   if(s.draft.feedback)return node('span','Auto','badge live');
@@ -68,11 +72,11 @@ function paint(){
     b.setAttribute('aria-pressed',s===row);
     const head=node('div',undefined,'line');
     head.append(node('b',row.title),badge(row));
-    b.append(head,node('small',row[tab].language+'  ·  '+(row[tab].count>1?'3 sessions':row[tab].reason.split(' · ')[0])));
+    b.append(head,node('small',row[tab].language+'  ·  '+(row[tab].count>1?row[tab].count+' sessions':row[tab].reason.split(' · ')[0])));
     $('queue').append(b);
   }
   const watched=db.watching;
-  $('hint').textContent='Repeat detection · '+watched+' waiting for more evidence. A task needs three different sessions. Explicit instructions qualify immediately.';
+  $('hint').textContent='Repeat detection · '+watched+' waiting for more evidence. Related corrections need two sessions. Repeated tasks need three.';
   $('mode').textContent=db.global?'All projects':'Local project';
   $('subtitle').textContent=db.global?'Approved skills are available in all projects on this computer. Remove private details before approval.':'Review proposed instructions before they reach your agents.';
   $('storage').textContent='Each submission is a manual session. Qualifying instructions are stored '+(db.global?'in your user profile.':'in this project.');
@@ -89,7 +93,7 @@ function paint(){
   const meta=node('div',undefined,'meta');
   meta.append(node('code',s.id),'  ·  '+v.language);
   const evidence=node('blockquote');
-  evidence.append(node('small',v.feedback?'Auto draft · '+v.reason:v.reason==='Proposed lesson'?'Proposed lesson':v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
+  evidence.append(node('small',v.reason==='Regression check'?'Proposed regression check':v.feedback?'Auto draft · '+v.reason:v.reason==='Proposed lesson'?'Proposed lesson':v.count>1?'Seen in '+v.count+' separate sessions':'Source instruction'));
   const cue=classify(v.text,packs).cue;
   const start=cue?v.text.toLowerCase().indexOf(cue):-1;
   if(start>=0)evidence.append(v.text.slice(0,start),node('mark',v.text.slice(start,start+cue.length)),v.text.slice(start+cue.length));
@@ -97,12 +101,13 @@ function paint(){
   d.append(top,meta,evidence);
   if(s.active && isDraft){
     const p=node('div',undefined,'previous');
-    p.append(node('b','Existing rule in this topic'),node('div',s.active.rule),
-      node('small',v.feedback||v.reason==='Proposed lesson'?'Review the combined procedure below.':'Approval replaces this rule. Combine both in the editor if they should coexist.'));
+    p.append(node('b',s.review.conflict?'Possible conflict with your active choice':'Existing rule in this topic'),node('div',s.active.rule),
+      node('small',v.feedback||v.reason==='Proposed lesson'||v.reason==='Regression check'?'Review the combined procedure below.':'Approval replaces this rule. Combine both in the editor if they should coexist.'));
     d.append(p);
   }else if(isDraft&&db.items.some(other=>other!==s && normalize(other.active?.when??other.draft?.when??'')===normalize(v.when))){
     d.append(node('p','Another skill uses this trigger. Narrow the scope or combine the procedures before approving.','previous'));
   }
+  if(!isDraft && s.review.reviewDue) d.append(node('p',v.approvedAt?'Last reviewed over 90 days ago. Keep this rule if it still applies.':'This skill predates review dates. Check that it still applies.','previous'));
   const editor=(label,text,max,rows)=>{
     const l=node('label',label);
     const input=node('textarea');
@@ -128,29 +133,53 @@ function paint(){
   const actions=node('div',undefined,'actions');
   const change=async(type)=>{
     if(type!=='approve'&&!leave())return;
+    if(type==='approve'&&s.review.conflict&&!confirm('Replace the active rule with your edited draft? You can restore the previous version.'))return;
     if(type==='undo'&&!confirm(s.history.length?'Restore the last version?':'Retire this active skill?'))return;
     try {
       await request({id:s.id,type,when:when.value,rule:rule.value});
       if(type==='approve')tab='active';
       paint();
-      notify(({approve:'Skill activated',undo:'Last approval undone',dismiss:'Draft dismissed'}[type]));
+      notify(({approve:'Skill activated',confirm:'Review date updated',undo:'Last approval undone',dismiss:'Draft dismissed'}[type]));
     }catch(err){notify(err.message)}
   };
   const approve=button(db.global?'Approve for all projects':'Approve skill','accent',()=>change('approve'));
   const download=button('Download','outline',()=>blobDownload('SKILL.md',pre.textContent));
   if(isDraft)actions.append(approve);
+  if(!isDraft && !s.draft && s.review.reviewDue)actions.append(button('Still current','accent',()=>change('confirm')));
   actions.append(download);
   if(isDraft)actions.append(button('Dismiss','plain push',()=>change('dismiss')));
   else if(!s.draft)actions.append(button(s.history.length?'Restore previous':'Retire skill','plain push',()=>change('undo')));
   else actions.append(button('Review revision','plain push',()=>{tab='draft';paint()}));
   function preview(){
     try {
-      pre.textContent=renderSkill(s.id,{rule:rule.value,when:when.value});
+      pre.textContent=renderSkill(s.id,{global:db.global,rule:rule.value,when:when.value});
       download.disabled=approve.disabled=false;
     }catch(err){pre.textContent=err.message;download.disabled=approve.disabled=true}
   }
   preview();d.append(actions);
 }
+$('browse').onclick=()=>{
+  if(!leave() || !db.library)return;
+  $('entries').replaceChildren();
+  $('library-note').textContent='';
+  for(const entry of db.library){
+    const b=button('','item outline',async()=>{
+      b.disabled=true;
+      try{
+        const result=await request({type:'library',name:entry.id});
+        if(!result.id){$('library-note').textContent=result.reason;return}
+        selected=result.id;
+        tab=db.items.find(s=>s.id===selected).draft?'draft':'active';
+        $('library').close();
+        paint();
+      }catch(err){$('library-note').textContent=err.message}
+      finally{b.disabled=false}
+    });
+    b.append(node('b',entry.title),node('small',entry.when));
+    $('entries').append(b);
+  }
+  $('library').showModal();
+};
 $('reload').textContent='Refresh';
 $('reload').onclick=()=>reset().catch(err=>notify(err.message));
 for(const id of ['pending','active'])$(id).onclick=()=>{

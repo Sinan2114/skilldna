@@ -40,7 +40,7 @@
 <main>
 <section class="hero">
 <div>
-<div class="kicker">Claude Code &amp; Codex</div>
+<div class="kicker">v0.5 · Claude Code, Codex &amp; Cursor</div>
 <h1>Fix it once.<em>Keep the lesson.</em></h1>
 <p class="lead">SkillDNA turns feedback into reusable skills. Review a correction once, then carry it into your next project.</p>
 <div class="cta"><a class="action" href="#install">Install SkillDNA <span aria-hidden="true">↓</span></a><a href="guide.html">Read the guide</a></div>
@@ -55,8 +55,8 @@
 <section class="block install" id="install">
 <div><div class="label">Quick start</div><h2>One install.<br>All your projects.</h2><p>Requires Node.js 20+ and npm.</p></div>
 <div>
-<p>Run in PowerShell or a macOS or Linux terminal.</p>
-<div class="command"><code>npx --yes github:winzysss/skilldna#v0.4.0 init --global</code><button hidden type="button" aria-live="polite">Copy</button></div>
+<p>For Claude Code and Codex, run this in PowerShell or a macOS or Linux terminal. Use <code>setup all</code> to add Cursor and Copilot skills.</p>
+<div class="command"><code>npx --yes github:winzysss/skilldna#v0.5.0 setup</code><button hidden type="button" aria-live="polite">Copy</button></div>
 <p>Restart your assistant and review the hook. In Codex, use <code>/hooks</code>. Open your local review queue with</p>
 <div class="command"><code>node "$HOME/.skilldna/app/bin/skilldna.mjs" review</code><button hidden type="button" aria-live="polite">Copy</button></div>
 <p class="fine">The global hook receives prompts across projects. Drafts stay on your computer in plain text. <a href="guide.html#scope">See privacy and project-only options</a>.</p>
@@ -65,7 +65,7 @@
 <div class="grid">
 <div><span class="index">01 / Default</span><h3>Pick an engine.</h3><p>“Always use Three.js for new games.” Approve the draft to make this preference available in the next game.</p></div>
 <div><span class="index">02 / Exception</span><h3>Change it for a day.</h3><p>“Use Canvas just this once.” The local detector skips this instruction. Your Three.js preference stays in place.</p></div>
-<div><span class="index">03 / Correction</span><h3>Keep the fix.</h3><p>After verifying a bug fix, your assistant can draft a check to catch it earlier. Review the change before it takes effect.</p></div>
+<div><span class="index">03 / Correction</span><h3>Keep the fix.</h3><p>After fixing a double submit, your assistant can propose a check. Click twice quickly and verify that only one order appears.</p></div>
 </div></section>
 <section class="block install"><div><div class="label">Contribute</div><h2>Two sentences help.</h2></div>
 <div><p>Send one instruction to remember and one to skip, in your own language. Use invented examples and leave out private details.</p>
